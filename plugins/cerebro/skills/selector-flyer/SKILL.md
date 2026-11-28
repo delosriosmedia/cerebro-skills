@@ -9,7 +9,7 @@ Angel elige el diseño mirando el resultado. Esta skill abre una galería con 36
 
 ## Cuándo se activa
 
-- El hook `hooks/selector-flyer.sh` del plugin abre la galería una vez por sesión cuando el mensaje habla de un flyer, volante, afiche, póster, cartel, pendón o invitación.
+- El hook `hooks/selector-flyer.sh` del plugin abre la página única de estilos (`selector-estilo-imagen/galeria-flow.html`) en la pestaña Flyer, una vez por sesión, cuando el mensaje habla de un flyer, volante, afiche, póster, cartel, pendón o invitación.
 - Si el mismo pedido también activa `selector-estilo-imagen` (por mencionar Google Flow), manda esta skill: el flyer es la pieza y el estilo de imagen queda como acento opcional.
 
 ## Pasos
@@ -37,7 +37,7 @@ Angel elige el diseño mirando el resultado. Esta skill abre una galería con 36
 | `estilos.json` | Fuente única: nombre, familia, qué se ve, para qué sirve y prompt base de cada estilo, más el flyer de ejemplo |
 | `galeria.html` | Galería con filtro por familia, buscador, botón para copiar el prompt y botón para elegir el estilo |
 | `muestras/FL-NN.jpg` | Ejemplo de cada estilo con el mismo evento |
-| `scripts/construir_galeria.py` | Rehace `galeria.html` y la ficha de la biblioteca desde `estilos.json` (gratis) |
+| `scripts/construir_galeria.py` | Rehace `galeria.html` y la ficha de la biblioteca desde `estilos.json` (gratis); después correr `selector-estilo-imagen/scripts/construir_galeria_flow.py` para actualizar la página única |
 | `scripts/generar_muestras.py` | Alternativa por API de Gemini; sin `--confirmar` solo muestra modelo, cantidad y costo |
 
 ## Fuente
