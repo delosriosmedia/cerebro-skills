@@ -1,0 +1,386 @@
+{
+ "muestra": {
+  "sujeto": "a young woman with a straw hat holding a cup of coffee, standing next to an old bicycle",
+  "escenario": "a colorful small-town street in the Colombian Andes, green mountains behind",
+  "formato": "3:4 vertical",
+  "texto": "CAFÉ DE ALTURA"
+ },
+ "familias": [
+  {
+   "id": "mano",
+   "titulo": "Dibujo y pintura a mano",
+   "texto": "Los ocho primeros son los estilos de dibujo de la galería de video: aquí sirven para crear la imagen fija de partida."
+  },
+  {
+   "id": "grabado",
+   "titulo": "Grabado e impresión",
+   "texto": "Texturas de tinta, papel y tramas de imprenta."
+  },
+  {
+   "id": "digital",
+   "titulo": "Ilustración digital",
+   "texto": "Estilos limpios para redes, marcas y piezas editoriales."
+  },
+  {
+   "id": "tresd",
+   "titulo": "3D y miniatura",
+   "texto": "Volumen, materiales y escenas a escala de juguete."
+  },
+  {
+   "id": "foto",
+   "titulo": "Fotografía",
+   "texto": "Imágenes que se leen como tomadas con cámara."
+  },
+  {
+   "id": "tecnico",
+   "titulo": "Técnico y explicativo",
+   "texto": "Para mostrar cómo está hecho algo o contar una idea con piezas."
+  }
+ ],
+ "estilos": [
+  {
+   "id": "IM-01",
+   "familia": "mano",
+   "nombre": "Van Gogh Oil",
+   "video": "IA-01",
+   "que_se_ve": "Óleo empastado con pinceladas direccionales y cielo en remolino azul y amarillo.",
+   "ideal": "Retratos, homenajes, piezas emotivas.",
+   "prompt": "Oil painting in the style of Van Gogh: thick impasto, visible directional brushstrokes, swirling blue and yellow sky. {sujeto} in {escenario}. Every surface, including skin and clothes, keeps the paint texture. Warm lamplight against a deep night blue. {formato}. Oil on canvas texture throughout."
+  },
+  {
+   "id": "IM-02",
+   "familia": "mano",
+   "nombre": "Ink Wash",
+   "video": "IA-02",
+   "que_se_ve": "Tinta china negra y gris sobre papel de arroz, bordes húmedos y mucho espacio vacío.",
+   "ideal": "Historias tranquilas, naturaleza, tradición.",
+   "prompt": "1960s Chinese ink wash painting on rice paper: black and grey sumi ink, soft wet edges, visible paper fibres, generous empty space. {sujeto} in {escenario}. Background mountains and mist as pale washes; one small red seal stamp in a corner. {formato}. Hand-brushed ink on rice paper throughout."
+  },
+  {
+   "id": "IM-03",
+   "familia": "mano",
+   "nombre": "Surreal Cut-Out",
+   "video": "IA-03",
+   "que_se_ve": "Recorte de papel de los 70 con plumilla, paisaje orgánico extraño y paleta apagada.",
+   "ideal": "Ideas raras, ciencia ficción, intros llamativas.",
+   "prompt": "1970s surreal sci-fi cut-out illustration: flat paper cut-out shapes with visible paper joints, fine pen hatching, muted blue, ochre and red palette, strange organic landscape. {sujeto} in {escenario}, reimagined as a dreamlike alien world. {formato}. Hand-drawn, hand-cut paper look throughout."
+  },
+  {
+   "id": "IM-04",
+   "familia": "mano",
+   "nombre": "Rotoscope",
+   "video": "IA-04",
+   "que_se_ve": "Personas y poses reales calcadas con contornos de tinta y rellenos planos de paleta corta.",
+   "ideal": "Escenas cotidianas con tono de sueño.",
+   "prompt": "Rotoscope illustration: realistic proportions traced by hand, wobbling ink outlines, flat colour fills in a limited palette, rain and reflections as flat painted shapes. {sujeto} in {escenario}. Moody evening light. {formato}. Traced, hand-drawn look throughout."
+  },
+  {
+   "id": "IM-05",
+   "familia": "mano",
+   "nombre": "Manuscript",
+   "video": "IA-05",
+   "que_se_ve": "Página iluminada medieval: nudos celtas, pan de oro y pigmentos sobre vitela.",
+   "ideal": "Mitos, historias, marcas con herencia.",
+   "prompt": "Illuminated medieval manuscript page: Celtic knotwork border, gold leaf that catches the light, rich green, red and ochre pigments on aged vellum. {sujeto} in {escenario}, drawn as flat figures inside the page. {formato}. Hand-illuminated manuscript look throughout."
+  },
+  {
+   "id": "IM-06",
+   "familia": "mano",
+   "nombre": "Comic 3D",
+   "video": "IA-06",
+   "que_se_ve": "3D estilizado impreso como cómic: contorno grueso, puntos de semitono, color corrido.",
+   "ideal": "Acción, deportes, energía.",
+   "prompt": "Stylized 3D render printed as a comic book: bold ink outlines, halftone dot shading, slightly misregistered colour plates, speed lines. {sujeto} in {escenario}, dynamic low angle. {formato}. Printed comic book texture throughout."
+  },
+  {
+   "id": "IM-07",
+   "familia": "mano",
+   "nombre": "Needle Felt",
+   "video": "IA-07",
+   "que_se_ve": "Miniatura de lana afieltrada en un set macro con poca profundidad de campo.",
+   "ideal": "Ternura, productos artesanales, infancia.",
+   "prompt": "Needle-felted wool miniature on a handmade macro set: visible wool fibres, felt props, tiny handmade imperfections, shallow depth of field, soft warm practical lighting. {sujeto} in {escenario}, all made of felt. Macro lens. {formato}."
+  },
+  {
+   "id": "IM-08",
+   "familia": "mano",
+   "nombre": "Colored Pencil",
+   "video": "IA-08",
+   "que_se_ve": "Lápiz de color suave con grano de papel y achurado liviano en tonos pastel.",
+   "ideal": "Recuerdos, mensajes cálidos, cuentos.",
+   "prompt": "Coloured pencil drawing: soft crayon strokes, visible paper grain, light cross-hatching, gentle pastel palette, white paper showing through. {sujeto} in {escenario}. {formato}. Hand-drawn coloured pencil on paper throughout."
+  },
+  {
+   "id": "IM-09",
+   "familia": "mano",
+   "nombre": "Acuarela suelta",
+   "que_se_ve": "Manchas de acuarela que se funden, bordes que sangran y papel blanco que respira.",
+   "ideal": "Viajes, gastronomía, invitaciones, blogs.",
+   "prompt": "Loose watercolor illustration: transparent washes that bleed into each other, soft blooms, pencil underdrawing visible, lots of white cold-press paper. {sujeto} in {escenario}. Fresh, airy palette. {formato}. Watercolor on textured paper throughout."
+  },
+  {
+   "id": "IM-10",
+   "familia": "mano",
+   "nombre": "Gouache de cuento",
+   "que_se_ve": "Gouache mate de libro infantil, formas redondas y colores planos cálidos.",
+   "ideal": "Cuentos, material educativo, marcas familiares.",
+   "prompt": "Children's picture book illustration in matte gouache: rounded simple shapes, flat opaque colour with dry-brush texture, warm limited palette, gentle storybook charm. {sujeto} in {escenario}. {formato}. Painted gouache on paper throughout."
+  },
+  {
+   "id": "IM-11",
+   "familia": "mano",
+   "nombre": "Carboncillo",
+   "que_se_ve": "Boceto en carboncillo con trazos rápidos, difuminado con el dedo y papel crema.",
+   "ideal": "Retratos íntimos, bocetos de concepto, piezas sobrias.",
+   "prompt": "Charcoal sketch on cream paper: expressive quick strokes, smudged soft shadows, white chalk highlights, unfinished edges fading into the paper. {sujeto} in {escenario}. {formato}. Charcoal and chalk texture throughout."
+  },
+  {
+   "id": "IM-12",
+   "familia": "mano",
+   "nombre": "Claroscuro barroco",
+   "que_se_ve": "Óleo clásico con luz lateral dura, fondo oscuro y tonos tierra.",
+   "ideal": "Retratos solemnes, premios, piezas de prestigio.",
+   "prompt": "Baroque chiaroscuro oil painting: strong single side light, deep dark background, earthy browns and golds, fine glazing, cracked varnish texture. {sujeto} in {escenario}, rendered like an old master portrait. {formato}. Classical oil painting throughout."
+  },
+  {
+   "id": "IM-13",
+   "familia": "grabado",
+   "nombre": "Ukiyo-e",
+   "que_se_ve": "Grabado japonés en madera: contornos finos, colores planos y nubes estilizadas.",
+   "ideal": "Paisajes, viajes, piezas con aire oriental.",
+   "prompt": "Japanese ukiyo-e woodblock print: fine black key lines, flat areas of indigo, vermilion and pale green, stylized clouds and waves, wood grain visible in the colour fields, washi paper texture. {sujeto} in {escenario}. {formato}. Woodblock print texture throughout."
+  },
+  {
+   "id": "IM-14",
+   "familia": "grabado",
+   "nombre": "Linograbado",
+   "que_se_ve": "Tinta negra con marcas de gubia, alto contraste y uno o dos colores.",
+   "ideal": "Afiches, etiquetas artesanales, causas sociales.",
+   "prompt": "Linocut print: bold carved black ink, visible gouge marks, high contrast, one extra colour in terracotta, slightly uneven ink coverage on off-white paper. {sujeto} in {escenario}. {formato}. Hand-printed linocut throughout."
+  },
+  {
+   "id": "IM-15",
+   "familia": "grabado",
+   "nombre": "Risografía",
+   "que_se_ve": "Dos o tres tintas fluorescentes superpuestas, grano y registro corrido.",
+   "ideal": "Fanzines, eventos culturales, merch.",
+   "prompt": "Risograph print in fluorescent pink, teal and yellow: overlapping translucent ink layers, grainy texture, slight misregistration, flat graphic shapes. {sujeto} in {escenario}. {formato}. Riso printed on uncoated paper throughout."
+  },
+  {
+   "id": "IM-16",
+   "familia": "grabado",
+   "nombre": "Serigrafía pop",
+   "que_se_ve": "Pop art de serigrafía: colores saturados planos y puntos ampliados.",
+   "ideal": "Promociones, piezas atrevidas, producto como ícono.",
+   "prompt": "1960s pop art screen print: saturated flat colours, enlarged Ben-Day dots, thick black outlines, slightly offset colour layers. {sujeto} in {escenario}. {formato}. Silkscreen poster texture throughout."
+  },
+  {
+   "id": "IM-17",
+   "familia": "grabado",
+   "nombre": "Póster art déco",
+   "que_se_ve": "Afiche de viaje de los años 30: geometría elegante, degradados suaves y dorado.",
+   "ideal": "Turismo, hoteles, eventos de gala.",
+   "prompt": "1930s Art Deco travel poster: elegant geometric forms, sunburst rays, smooth airbrushed gradients, gold, teal and cream palette, strong vertical composition, space for a title at the top. {sujeto} in {escenario}. {formato}. Lithographic poster texture throughout."
+  },
+  {
+   "id": "IM-18",
+   "familia": "grabado",
+   "nombre": "Póster suizo",
+   "que_se_ve": "Diseño suizo: retícula, figuras geométricas, foto recortada y tipografía grotesca.",
+   "ideal": "Conferencias, marcas de tecnología, carteles de eventos.",
+   "prompt": "Swiss International Style poster: strict grid, bold geometric shapes, a cut-out photograph of {sujeto}, large sans-serif headline \"{texto}\", red, black and off-white palette, generous white space. Setting hinted by {escenario}. {formato}."
+  },
+  {
+   "id": "IM-19",
+   "familia": "digital",
+   "nombre": "Vector plano editorial",
+   "que_se_ve": "Ilustración vectorial plana con formas simples, grano sutil y paleta corta.",
+   "ideal": "Blogs, presentaciones, carruseles explicativos.",
+   "prompt": "Flat vector editorial illustration: simple geometric shapes, no outlines, subtle grain texture, limited palette of five harmonious colours, clean negative space. {sujeto} in {escenario}. {formato}."
+  },
+  {
+   "id": "IM-20",
+   "familia": "digital",
+   "nombre": "Línea clara",
+   "que_se_ve": "Cómic europeo de línea clara: contorno uniforme, colores planos y fondos detallados.",
+   "ideal": "Historias de viaje, aventuras, ilustración narrativa.",
+   "prompt": "Ligne claire European comic illustration: clean uniform black outlines, flat bright colours without shading, detailed backgrounds, crisp daylight. {sujeto} in {escenario}. {formato}."
+  },
+  {
+   "id": "IM-21",
+   "familia": "digital",
+   "nombre": "Anime de los 90",
+   "que_se_ve": "Fotograma de anime en celuloide: sombras de dos tonos y fondo pintado a mano.",
+   "ideal": "Piezas juveniles, nostalgia, música.",
+   "prompt": "1990s cel-shaded anime still: two-tone cel shading, hand-painted watercolor background, soft film grain, warm sunset light, slight chromatic blur. {sujeto} in {escenario}. {formato}. Original character design."
+  },
+  {
+   "id": "IM-22",
+   "familia": "digital",
+   "nombre": "Pixel art 16 bits",
+   "que_se_ve": "Escena de videojuego de 16 bits con píxeles visibles y paleta limitada.",
+   "ideal": "Gaming, tecnología con humor, nostalgia.",
+   "prompt": "16-bit pixel art scene: crisp visible pixels, limited 32-colour palette, dithered shading, side view like a retro game level. {sujeto} in {escenario}. {formato}. Pixel-perfect, no anti-aliasing."
+  },
+  {
+   "id": "IM-23",
+   "familia": "digital",
+   "nombre": "Sticker",
+   "que_se_ve": "Personaje u objeto como pegatina con borde blanco grueso y sombra suave.",
+   "ideal": "Stickers de WhatsApp, merch, mascotas de marca.",
+   "prompt": "Die-cut sticker illustration: {sujeto}, bold clean outlines, vibrant flat colours with soft cel shading, thick white border around the shape, subtle drop shadow, plain light grey background. A small hint of {escenario} inside the sticker. {formato}."
+  },
+  {
+   "id": "IM-24",
+   "familia": "digital",
+   "nombre": "Línea de un trazo",
+   "que_se_ve": "Dibujo de una sola línea continua sobre fondo liso, con un acento de color.",
+   "ideal": "Logos, invitaciones, piezas minimalistas.",
+   "prompt": "Minimalist continuous single-line drawing: one unbroken black line forms {sujeto}, one soft colour blob as accent, plain warm off-white background, lots of empty space. Only a hint of {escenario}. {formato}."
+  },
+  {
+   "id": "IM-25",
+   "familia": "digital",
+   "nombre": "Synthwave",
+   "que_se_ve": "Atardecer retro de los 80: sol rayado, cuadrícula neón y degradado magenta.",
+   "ideal": "Música, eventos nocturnos, tecnología retro.",
+   "prompt": "1980s synthwave artwork: striped retro sun on the horizon, neon magenta and cyan grid, purple gradient sky, chrome highlights, VHS scanlines. {sujeto} in {escenario}, reimagined at dusk. {formato}."
+  },
+  {
+   "id": "IM-26",
+   "familia": "tresd",
+   "nombre": "Plastilina",
+   "que_se_ve": "Personajes y escenario de plastilina con huellas de dedos y luz suave.",
+   "ideal": "Explicativos amables, publicidad con humor.",
+   "prompt": "Claymation scene: everything sculpted in plasticine with visible fingerprints and tool marks, rounded chunky shapes, soft studio lighting, shallow depth of field. {sujeto} in {escenario}. {formato}. Handmade clay look throughout."
+  },
+  {
+   "id": "IM-27",
+   "familia": "tresd",
+   "nombre": "Diorama isométrico",
+   "que_se_ve": "Escena en miniatura sobre un bloque isométrico, como una maqueta de juguete.",
+   "ideal": "Mostrar un lugar, un negocio o un proceso completo.",
+   "prompt": "Isometric 3D diorama: a cut-out square block of land floating on a soft pastel background, {escenario} in miniature with {sujeto} as a tiny figure, soft global illumination, clean low-poly details, toy-like materials. 45-degree isometric camera. {formato}."
+  },
+  {
+   "id": "IM-28",
+   "familia": "tresd",
+   "nombre": "3D cartoon",
+   "que_se_ve": "Render 3D estilizado de caricatura: personaje expresivo de proporciones redondeadas, piel suave y luz cinematográfica.",
+   "ideal": "Mascotas, historias familiares, publicidad emotiva.",
+   "prompt": "Stylized 3D cartoon render: expressive original character with rounded, slightly exaggerated proportions, soft subsurface skin, detailed fabric, warm cinematic rim light, rich depth of field. {sujeto} in {escenario}. {formato}."
+  },
+  {
+   "id": "IM-29",
+   "familia": "tresd",
+   "nombre": "Papel en capas",
+   "que_se_ve": "Escena de papel cortado en capas con sombras reales entre ellas.",
+   "ideal": "Portadas, temporadas, causas ambientales.",
+   "prompt": "Layered paper-cut art: multiple stacked layers of coloured cardstock, real soft shadows between layers, clean cut edges, shadow-box depth, gentle top light. {sujeto} in {escenario}. {formato}. Handmade papercraft throughout."
+  },
+  {
+   "id": "IM-30",
+   "familia": "tresd",
+   "nombre": "Tilt-shift",
+   "que_se_ve": "Foto real que parece maqueta: desenfoque arriba y abajo y colores saturados.",
+   "ideal": "Ciudades, eventos, turismo con encanto.",
+   "prompt": "Tilt-shift miniature photograph: high viewpoint looking down, strong blur at the top and bottom of the frame, a thin sharp band in the middle, saturated toy-like colours, bright sunlight. {sujeto} in {escenario}. {formato}."
+  },
+  {
+   "id": "IM-31",
+   "familia": "tresd",
+   "nombre": "Cristal y cromo",
+   "que_se_ve": "Render 3D de vidrio esmerilado y cromo, con refracciones y fondo degradado.",
+   "ideal": "Tecnología, apps, íconos y portadas de producto digital.",
+   "prompt": "Premium 3D render in frosted glass and polished chrome: soft refractions, iridescent edges, floating objects, smooth gradient background in blue and violet, studio lighting, clean minimal composition. {sujeto} reimagined as glass sculpture, hint of {escenario}. {formato}."
+  },
+  {
+   "id": "IM-32",
+   "familia": "foto",
+   "nombre": "Película de 35 mm",
+   "que_se_ve": "Foto analógica con grano, colores cálidos y luz natural de tarde.",
+   "ideal": "Lifestyle, marcas personales, nostalgia auténtica.",
+   "prompt": "35mm analog film photograph, warm colour negative stock: natural grain, soft highlights, gentle halation, golden hour light, candid moment, 50mm lens. {sujeto} in {escenario}. {formato}."
+  },
+  {
+   "id": "IM-33",
+   "familia": "foto",
+   "nombre": "Fotograma de cine",
+   "que_se_ve": "Plano de película anamórfica: formato ancho, destellos horizontales y color graduado.",
+   "ideal": "Portadas de video, campañas, narrativa visual.",
+   "prompt": "Cinematic film still shot on anamorphic lens: wide composition, horizontal lens flares, shallow depth of field, teal and amber colour grade, atmospheric haze, dramatic motivated lighting. {sujeto} in {escenario}. {formato}."
+  },
+  {
+   "id": "IM-34",
+   "familia": "foto",
+   "nombre": "Retrato editorial",
+   "que_se_ve": "Retrato de estudio de revista: fondo liso de color, luz suave y pose segura.",
+   "ideal": "Perfiles, equipos, prensa y marca personal.",
+   "prompt": "Editorial studio portrait for a magazine: seamless coloured paper backdrop in muted terracotta, large softbox key light, subtle rim light, sharp eyes, natural skin texture, confident pose, 85mm lens. {sujeto}; wardrobe and props hint at {escenario}. {formato}."
+  },
+  {
+   "id": "IM-35",
+   "familia": "foto",
+   "nombre": "Producto comercial",
+   "que_se_ve": "Foto publicitaria de producto con luz de estudio, reflejos limpios y fondo de color.",
+   "ideal": "Tiendas, anuncios, catálogos.",
+   "prompt": "High-end commercial product photograph: {sujeto} as the hero product centered on a pedestal, controlled studio lighting with soft reflections, colour-matched background, small props that evoke {escenario}, crisp focus, 100mm macro lens. {formato}."
+  },
+  {
+   "id": "IM-36",
+   "familia": "foto",
+   "nombre": "Reportaje en blanco y negro",
+   "que_se_ve": "Foto documental en blanco y negro con grano fuerte, contraste y momento espontáneo.",
+   "ideal": "Historias reales, documentales, causas sociales.",
+   "prompt": "Black and white documentary photograph: high-contrast silver gelatin look, heavy grain, candid decisive moment, natural light, 35mm lens, honest and unposed. {sujeto} in {escenario}. {formato}."
+  },
+  {
+   "id": "IM-37",
+   "familia": "foto",
+   "nombre": "Flash directo",
+   "que_se_ve": "Foto con flash de cámara compacta: sombra dura detrás, colores intensos y aire de los 2000.",
+   "ideal": "Moda, fiestas, contenido juvenil.",
+   "prompt": "Direct on-camera flash photograph, early 2000s point-and-shoot look: harsh flash, hard shadow behind the subject, saturated colours, slightly overexposed skin, date stamp in the corner. {sujeto} in {escenario} at night. {formato}."
+  },
+  {
+   "id": "IM-38",
+   "familia": "foto",
+   "nombre": "Doble exposición",
+   "que_se_ve": "Silueta de una persona llena con un paisaje, fundidos sobre fondo claro.",
+   "ideal": "Portadas, carteles de cine, ideas de identidad.",
+   "prompt": "Double exposure photograph: the silhouette of {sujeto} filled with {escenario}, seamless blend, light clean background, soft monochrome with one warm accent colour. {formato}."
+  },
+  {
+   "id": "IM-39",
+   "familia": "foto",
+   "nombre": "Neón nocturno",
+   "que_se_ve": "Calle de noche con lluvia, letreros de neón y reflejos magenta y cian.",
+   "ideal": "Música urbana, tecnología, campañas nocturnas.",
+   "prompt": "Neon-lit night photograph in the rain: glowing magenta and cyan signs, wet reflective pavement, light mist, shallow depth of field, cinematic contrast. {sujeto} in {escenario} at night. {formato}."
+  },
+  {
+   "id": "IM-40",
+   "familia": "tecnico",
+   "nombre": "Plano técnico",
+   "que_se_ve": "Plano azul de ingeniería con líneas blancas, cotas y notas a mano.",
+   "ideal": "Explicar cómo está hecho algo, producto, ingeniería.",
+   "prompt": "Technical blueprint drawing: white precise line work on deep Prussian blue paper, orthographic front and side views, dimension lines, small handwritten annotations, grid and title block. Subject: {sujeto}. Setting hint: {escenario}. {formato}."
+  },
+  {
+   "id": "IM-41",
+   "familia": "tecnico",
+   "nombre": "Corte isométrico",
+   "que_se_ve": "Vista en corte de un objeto o edificio que muestra sus capas por dentro, con etiquetas.",
+   "ideal": "Infografías, procesos, anatomía de producto.",
+   "prompt": "Isometric cutaway illustration: {sujeto} sliced open to reveal its inner layers and parts, clean vector rendering with soft shading, thin leader lines with short labels, white background, {escenario} as a small context element. {formato}."
+  },
+  {
+   "id": "IM-42",
+   "familia": "tecnico",
+   "nombre": "Collage mixto",
+   "que_se_ve": "Fotos recortadas, papel rasgado, cinta, garabatos y bloques de color.",
+   "ideal": "Carruseles, portadas editoriales, moodboards.",
+   "prompt": "Mixed media collage: cut-out photographs, torn paper edges, masking tape, hand-drawn marker scribbles, halftone textures and bold colour blocks, layered editorial composition. {sujeto} in {escenario}. {formato}. Physical paper collage look throughout."
+  }
+ ]
+}

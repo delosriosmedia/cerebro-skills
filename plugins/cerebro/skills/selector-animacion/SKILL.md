@@ -113,7 +113,7 @@ La cámara baja en un movimiento continuo bajo la superficie y revela capas del 
 
 ## Estilos con IA de video desde una imagen
 
-Se generan con Seedance 2.5 en modo imagen a video (el autor original usa Picsart Flow). Las plantillas viven en `plugins/cerebro/skills/prompts/biblioteca/video-estilos-animacion-artesanal.md`, marcadas «por probar».
+Se generan con Seedance 2.5 en modo imagen a video (el autor original usa Picsart Flow). Las plantillas viven en `plugins/cerebro/skills/prompts/biblioteca/video-estilos-animacion-artesanal.md`, marcadas «por probar». La imagen de partida en el mismo estilo se crea con `selector-estilo-imagen` (IM-01 a IM-08).
 
 | # | Estilo | Qué se ve | Uso posible |
 | --- | --- | --- | --- |
