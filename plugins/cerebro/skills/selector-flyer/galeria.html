@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos de flyer</title>
+<style>
+  :root {
+    --fondo: #f6f5f2; --tarjeta: #ffffff; --texto: #1c1b19; --suave: #5f5d58;
+    --borde: #e3e0d9; --acento: #b45309; --etiqueta: #fdf3e7; --media: #e9e6df; --codigo: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #141414; --tarjeta: #1e1e1e; --texto: #f1f0ec; --suave: #a9a7a1;
+      --borde: #2e2e2e; --acento: #f0a35e; --etiqueta: #2f2416; --media: #111; --codigo: #171717;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header, section, footer { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 32px; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.01em; }
+  header p { margin: 0 0 12px; color: var(--suave); max-width: 72ch; }
+  .barra { position: sticky; top: 0; z-index: 2; background: var(--fondo); padding: 10px 16px;
+    max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filtro, .copiar, .elegir { font: inherit; font-size: 14px; border: 1px solid var(--borde); background: var(--tarjeta);
+    color: var(--texto); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .filtro.activo { background: var(--acento); color: #fff; border-color: var(--acento); }
+  #buscar { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--borde);
+    background: var(--tarjeta); color: var(--texto); min-width: 0; flex: 1 1 160px; max-width: 260px; }
+  h3 { margin: 28px 0 2px; font-size: 20px; }
+  .nota { margin: 0 0 12px; color: var(--suave); font-size: 14px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  article { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column; }
+  article.elegido { outline: 3px solid var(--acento); }
+  .media { aspect-ratio: 3 / 4; background: var(--media); }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vacio { height: 100%; display: grid; place-items: center; color: var(--suave); font-size: 14px; }
+  .cuerpo { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .num { font-size: 12px; font-weight: 600; color: var(--acento); letter-spacing: .06em; }
+  h2 { margin: 0; font-size: 18px; }
+  .produce, .ideal { margin: 0; font-size: 14px; }
+  .ideal { color: var(--suave); }
+  details { font-size: 13px; }
+  summary { cursor: pointer; color: var(--acento); }
+  pre { white-space: pre-wrap; background: var(--codigo); border-radius: 8px; padding: 8px; margin: 6px 0;
+    font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .pedido { margin: auto 0 0; padding: 8px 10px; background: var(--etiqueta); border-radius: 8px; font-size: 13px; }
+  .elegir { border-radius: 8px; }
+  #aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--texto); color: var(--fondo);
+    padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; max-width: calc(100% - 32px); }
+  #aviso.ver { opacity: 1; }
+  footer { padding: 28px 16px 40px; color: var(--suave); font-size: 14px; }
+  a { color: var(--acento); }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Estilos de flyer para Google Flow</h1>
+  <p>36 estilos de flyer para generar con Nano Banana Pro en Google Flow. Todos los ejemplos muestran el mismo flyer para comparar solo el diseño: el Festival del Café de Altura, 14 de diciembre, 4 p. m., en la plaza principal. Elige uno y díselo a Claude por su nombre o su código; también puedes combinar dos o describir otro en palabras.</p>
+</header>
+<div class="barra"><button type="button" class="filtro activo" data-f="todas">Todas</button><button type="button" class="filtro" data-f="tendencia">Tendencias 2026</button><button type="button" class="filtro" data-f="clasico">Clásicos del diseño gráfico</button><button type="button" class="filtro" data-f="proposito">Por tipo de flyer</button><button type="button" class="filtro" data-f="local">Gráfica popular y de nicho</button><input id="buscar" type="search" placeholder="Buscar estilo" aria-label="Buscar estilo"></div>
+<section data-familia="tendencia"><h3>Tendencias 2026</h3><p class="nota">Lo que más se ve este año: textura hecha a mano, collage, tipografía con actitud y color eléctrico.</p><div class="rejilla">
+<article data-familia="tendencia" data-id="FL-01" data-nombre="Collage cortado">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-01</span>
+    <h2>Collage cortado</h2>
+    <p class="produce">Fotos recortadas y desplazadas en franjas, papel rasgado, cinta y letras de recorte.</p>
+    <p class="ideal">Sirve para: Festivales, lanzamientos, marcas jóvenes.</p>
+    <details><summary>Prompt base</summary><pre>Event flyer in a distorted cut-up collage style: photographs of {tema} sliced into offset strips, torn paper edges, masking tape, ransom-note cut-out letters mixed with a bold grotesque headline &quot;{titulo}&quot;, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. High energy, layered, off-white paper background with one bright accent colour. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Event flyer in a distorted cut-up collage style: photographs of {tema} sliced into offset strips, torn paper edges, masking tape, ransom-note cut-out letters mixed with a bold grotesque headline &quot;{titulo}&quot;, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. High energy, layered, off-white paper background with one bright accent colour. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Collage cortado: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-02" data-nombre="Zine fotocopiado">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-02</span>
+    <h2>Zine fotocopiado</h2>
+    <p class="produce">Blanco y negro de fotocopiadora, grano, garabatos y titulares escritos a máquina.</p>
+    <p class="ideal">Sirve para: Eventos culturales, música independiente, talleres.</p>
+    <details><summary>Prompt base</summary><pre>DIY photocopied zine flyer: high-contrast black and white xerox texture, toner noise, a grainy photo of {tema}, handwritten marker notes and arrows, typewriter text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, big hand-cut headline &quot;{titulo}&quot;, one fluorescent pink highlight. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="DIY photocopied zine flyer: high-contrast black and white xerox texture, toner noise, a grainy photo of {tema}, handwritten marker notes and arrows, typewriter text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, big hand-cut headline &quot;{titulo}&quot;, one fluorescent pink highlight. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Zine fotocopiado: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-03" data-nombre="Tipografía líquida">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-03</span>
+    <h2>Tipografía líquida</h2>
+    <p class="produce">El titular se estira, ondula y se deforma como si fuera líquido; la tipografía es la imagen.</p>
+    <p class="ideal">Sirve para: Fiestas, música electrónica, marcas atrevidas.</p>
+    <details><summary>Prompt base</summary><pre>Typography-led flyer where the headline &quot;{titulo}&quot; is warped, stretched and melting like liquid across the whole page, chunky display font, vibrant two-colour palette, small clean text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a neat sans-serif at the bottom, subtle {tema} motif. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Typography-led flyer where the headline &quot;{titulo}&quot; is warped, stretched and melting like liquid across the whole page, chunky display font, vibrant two-colour palette, small clean text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a neat sans-serif at the bottom, subtle {tema} motif. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Tipografía líquida: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-04" data-nombre="Hecho a mano">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-04</span>
+    <h2>Hecho a mano</h2>
+    <p class="produce">Letras a pincel o marcador, dibujos sueltos y papel con textura; se nota la mano humana.</p>
+    <p class="ideal">Sirve para: Cafés, mercados, emprendimientos artesanales.</p>
+    <details><summary>Prompt base</summary><pre>Hand-made flyer: brush-lettered headline &quot;{titulo}&quot;, loose ink and marker doodles of {tema}, visible paper texture, imperfect lines, warm earthy palette, handwritten &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Friendly and human, clearly drawn by hand. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Hand-made flyer: brush-lettered headline &quot;{titulo}&quot;, loose ink and marker doodles of {tema}, visible paper texture, imperfect lines, warm earthy palette, handwritten &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Friendly and human, clearly drawn by hand. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Hecho a mano: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-05" data-nombre="Degradado eléctrico">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-05</span>
+    <h2>Degradado eléctrico</h2>
+    <p class="produce">Fondo de aura con degradados intensos y difusos, tipografía limpia y grande encima.</p>
+    <p class="ideal">Sirve para: Tecnología, bienestar, eventos nocturnos elegantes.</p>
+    <details><summary>Prompt base</summary><pre>Modern flyer with an electric gradient aura background: blurred glowing orbs of violet, orange and electric blue, fine grain, large clean sans-serif headline &quot;{titulo}&quot;, light text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a minimal glass-like {tema} icon. Lots of breathing room. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Modern flyer with an electric gradient aura background: blurred glowing orbs of violet, orange and electric blue, fine grain, large clean sans-serif headline &quot;{titulo}&quot;, light text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a minimal glass-like {tema} icon. Lots of breathing room. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Degradado eléctrico: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-06" data-nombre="Neobrutalismo">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-06</span>
+    <h2>Neobrutalismo</h2>
+    <p class="produce">Bloques de color plano, bordes negros gruesos, sombras duras y tipografía pesada.</p>
+    <p class="ideal">Sirve para: Startups, cursos, promociones directas.</p>
+    <details><summary>Prompt base</summary><pre>Neo-brutalist flyer: flat saturated colour blocks in yellow, pink and lime, thick black outlines, hard offset drop shadows, heavy bold sans-serif headline &quot;{titulo}&quot;, boxed labels &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a button-like sticker &quot;{cta}&quot;, simple flat {tema} illustration. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Neo-brutalist flyer: flat saturated colour blocks in yellow, pink and lime, thick black outlines, hard offset drop shadows, heavy bold sans-serif headline &quot;{titulo}&quot;, boxed labels &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a button-like sticker &quot;{cta}&quot;, simple flat {tema} illustration. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Neobrutalismo: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-07" data-nombre="Cromo Y2K">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-07</span>
+    <h2>Cromo Y2K</h2>
+    <p class="produce">Letras de cromo líquido en 3D, brillos, estrellas y fondo plateado o negro.</p>
+    <p class="ideal">Sirve para: Moda, fiestas, música urbana.</p>
+    <details><summary>Prompt base</summary><pre>Y2K chrome flyer: liquid metallic 3D chrome headline &quot;{titulo}&quot; with reflections, sparkles and star flares, iridescent accents, holographic background, small futuristic text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, chrome {tema} object. Early-2000s energy. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Y2K chrome flyer: liquid metallic 3D chrome headline &quot;{titulo}&quot; with reflections, sparkles and star flares, iridescent accents, holographic background, small futuristic text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, chrome {tema} object. Early-2000s energy. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Cromo Y2K: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-08" data-nombre="Risografía">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-08</span>
+    <h2>Risografía</h2>
+    <p class="produce">Dos o tres tintas fluorescentes superpuestas, grano y registro corrido.</p>
+    <p class="ideal">Sirve para: Ferias de arte, librerías, eventos comunitarios.</p>
+    <details><summary>Prompt base</summary><pre>Risograph printed flyer in fluorescent pink and teal: overlapping translucent ink layers, grain, slight misregistration, flat illustration of {tema}, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Printed on uncoated paper. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Risograph printed flyer in fluorescent pink and teal: overlapping translucent ink layers, grain, slight misregistration, flat illustration of {tema}, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Printed on uncoated paper. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Risografía: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-09" data-nombre="Anti-diseño">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-09</span>
+    <h2>Anti-diseño</h2>
+    <p class="produce">Caos controlado: textos encimados, tamaños extremos, rotaciones y colores que chocan a propósito.</p>
+    <p class="ideal">Sirve para: Moda, arte contemporáneo, público joven.</p>
+    <details><summary>Prompt base</summary><pre>Anti-design flyer with controlled chaos: overlapping text layers, extreme size contrast, rotated words, clashing acid green and red, raw default-looking fonts, headline &quot;{titulo}&quot; huge and cropped by the edge, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; still readable, distorted photo of {tema}. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Anti-design flyer with controlled chaos: overlapping text layers, extreme size contrast, rotated words, clashing acid green and red, raw default-looking fonts, headline &quot;{titulo}&quot; huge and cropped by the edge, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; still readable, distorted photo of {tema}. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Anti-diseño: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-10" data-nombre="Groovy setentero">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-10</span>
+    <h2>Groovy setentero</h2>
+    <p class="produce">Letras redondas y onduladas, rayos de sol y tonos naranja, mostaza y café.</p>
+    <p class="ideal">Sirve para: Fiestas temáticas, comida, nostalgia.</p>
+    <details><summary>Prompt base</summary><pre>1970s groovy flyer: bubbly wavy retro headline &quot;{titulo}&quot;, concentric rainbow stripes and sunburst, orange, mustard, brown and cream palette, {tema} drawn in a retro cartoon style, rounded text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Light paper grain. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="1970s groovy flyer: bubbly wavy retro headline &quot;{titulo}&quot;, concentric rainbow stripes and sunburst, orange, mustard, brown and cream palette, {tema} drawn in a retro cartoon style, rounded text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Light paper grain. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Groovy setentero: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="clasico"><h3>Clásicos del diseño gráfico</h3><p class="nota">Movimientos que siguen funcionando porque ordenan la información con fuerza.</p><div class="rejilla">
+<article data-familia="clasico" data-id="FL-11" data-nombre="Suizo">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-11</span>
+    <h2>Suizo</h2>
+    <p class="produce">Retícula estricta, tipografía grotesca alineada a la izquierda y una foto o forma fuerte.</p>
+    <p class="ideal">Sirve para: Conferencias, arquitectura, marcas serias.</p>
+    <details><summary>Prompt base</summary><pre>Swiss International Style flyer: strict modular grid, flush-left grotesque typography, headline &quot;{titulo}&quot; very large, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; aligned to the grid, one cut-out photo of {tema}, red, black and off-white, generous white space. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Swiss International Style flyer: strict modular grid, flush-left grotesque typography, headline &quot;{titulo}&quot; very large, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; aligned to the grid, one cut-out photo of {tema}, red, black and off-white, generous white space. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Suizo: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-12" data-nombre="Bauhaus">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-12</span>
+    <h2>Bauhaus</h2>
+    <p class="produce">Círculos, triángulos y barras en rojo, amarillo y azul con tipografía geométrica.</p>
+    <p class="ideal">Sirve para: Diseño, educación, eventos de arte.</p>
+    <details><summary>Prompt base</summary><pre>Bauhaus poster flyer: bold geometric shapes (circles, triangles, bars) in red, yellow, blue and black on cream, geometric sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} abstracted into simple geometry. Balanced asymmetric composition. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Bauhaus poster flyer: bold geometric shapes (circles, triangles, bars) in red, yellow, blue and black on cream, geometric sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} abstracted into simple geometry. Balanced asymmetric composition. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Bauhaus: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-13" data-nombre="Constructivista">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-13</span>
+    <h2>Constructivista</h2>
+    <p class="produce">Diagonales fuertes, rojo y negro, fotomontaje y tipografía en bloque.</p>
+    <p class="ideal">Sirve para: Causas, convocatorias, mensajes urgentes.</p>
+    <details><summary>Prompt base</summary><pre>Russian constructivist flyer: dynamic diagonal composition, red and black on aged paper, photomontage of {tema}, heavy condensed block letters &quot;{titulo}&quot; on a slanted band, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, strong arrows and circles. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Russian constructivist flyer: dynamic diagonal composition, red and black on aged paper, photomontage of {tema}, heavy condensed block letters &quot;{titulo}&quot; on a slanted band, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, strong arrows and circles. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Constructivista: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-14" data-nombre="Art déco">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-14</span>
+    <h2>Art déco</h2>
+    <p class="produce">Simetría, rayos de sol, líneas finas doradas y tipografía alta y elegante.</p>
+    <p class="ideal">Sirve para: Galas, bodas, hoteles, bares de cócteles.</p>
+    <details><summary>Prompt base</summary><pre>Art Deco flyer: symmetrical layout, sunburst rays, fine gold line ornaments, deep emerald and black with gold, tall elegant Art Deco headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, stylized {tema} in the centre. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Art Deco flyer: symmetrical layout, sunburst rays, fine gold line ornaments, deep emerald and black with gold, tall elegant Art Deco headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, stylized {tema} in the centre. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Art déco: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-15" data-nombre="Art nouveau">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-15</span>
+    <h2>Art nouveau</h2>
+    <p class="produce">Marcos orgánicos con flores y curvas, colores suaves y letras ornamentales.</p>
+    <p class="ideal">Sirve para: Bienestar, floristerías, eventos románticos.</p>
+    <details><summary>Prompt base</summary><pre>Art Nouveau poster flyer: ornate organic frame of flowing vines and flowers, muted sage, terracotta and gold, decorative hand-lettered headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} in a graceful illustrated centre panel. Lithograph texture. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Art Nouveau poster flyer: ornate organic frame of flowing vines and flowers, muted sage, terracotta and gold, decorative hand-lettered headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} in a graceful illustrated centre panel. Lithograph texture. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Art nouveau: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-16" data-nombre="Psicodélico de los 60">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-16</span>
+    <h2>Psicodélico de los 60</h2>
+    <p class="produce">Letras que se derriten y llenan todo el espacio, colores complementarios que vibran.</p>
+    <p class="ideal">Sirve para: Conciertos, festivales de música.</p>
+    <details><summary>Prompt base</summary><pre>1960s psychedelic concert poster flyer: swirling melting lettering &quot;{titulo}&quot; that fills the page, vibrating complementary colours (magenta, orange, lime), organic patterns, {tema} woven into the swirls, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a small readable band. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="1960s psychedelic concert poster flyer: swirling melting lettering &quot;{titulo}&quot; that fills the page, vibrating complementary colours (magenta, orange, lime), organic patterns, {tema} woven into the swirls, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a small readable band. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Psicodélico de los 60: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-17" data-nombre="Pop art">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-17</span>
+    <h2>Pop art</h2>
+    <p class="produce">Puntos de cómic, colores primarios, contornos negros y globos de texto.</p>
+    <p class="ideal">Sirve para: Promociones, comida rápida, eventos divertidos.</p>
+    <details><summary>Prompt base</summary><pre>Pop art flyer: comic Ben-Day dots, primary colours, thick black outlines, a speech bubble with &quot;{titulo}&quot;, explosive starburst with &quot;{cta}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, {tema} drawn in comic style. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Pop art flyer: comic Ben-Day dots, primary colours, thick black outlines, a speech bubble with &quot;{titulo}&quot;, explosive starburst with &quot;{cta}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, {tema} drawn in comic style. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Pop art: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-18" data-nombre="Memphis">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-18</span>
+    <h2>Memphis</h2>
+    <p class="produce">Formas sueltas, zigzags, confeti y colores pastel con negro de los 80.</p>
+    <p class="ideal">Sirve para: Cumpleaños, tiendas, contenidos juveniles.</p>
+    <details><summary>Prompt base</summary><pre>Memphis design flyer from the 1980s: scattered squiggles, zigzags, confetti, dots and geometric shapes, pastel pink, mint, yellow with black accents, playful bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, flat {tema} illustration. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Memphis design flyer from the 1980s: scattered squiggles, zigzags, confetti, dots and geometric shapes, pastel pink, mint, yellow with black accents, playful bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, flat {tema} illustration. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Memphis: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-19" data-nombre="Minimalista">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-19</span>
+    <h2>Minimalista</h2>
+    <p class="produce">Mucho espacio en blanco, un solo objeto y tipografía pequeña muy cuidada.</p>
+    <p class="ideal">Sirve para: Marcas premium, galerías, lanzamientos sobrios.</p>
+    <details><summary>Prompt base</summary><pre>Minimalist flyer: vast white space, a single small photo of {tema} placed off-centre, refined thin sans-serif headline &quot;{titulo}&quot;, tiny text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, one subtle accent colour, perfect alignment. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Minimalist flyer: vast white space, a single small photo of {tema} placed off-centre, refined thin sans-serif headline &quot;{titulo}&quot;, tiny text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, one subtle accent colour, perfect alignment. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Minimalista: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-20" data-nombre="Portada de revista">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-20</span>
+    <h2>Portada de revista</h2>
+    <p class="produce">Foto a sangre, cabecera grande en serif y titulares de portada alrededor.</p>
+    <p class="ideal">Sirve para: Marca personal, entrevistas, lanzamientos de temporada.</p>
+    <details><summary>Prompt base</summary><pre>Editorial magazine cover flyer: full-bleed photo of {tema}, large elegant serif masthead &quot;{titulo}&quot;, cover lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a small corner badge &quot;{cta}&quot;, fashion magazine layout, rich colour grade. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Editorial magazine cover flyer: full-bleed photo of {tema}, large elegant serif masthead &quot;{titulo}&quot;, cover lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a small corner badge &quot;{cta}&quot;, fashion magazine layout, rich colour grade. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Portada de revista: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="proposito"><h3>Por tipo de flyer</h3><p class="nota">Fórmulas probadas para un propósito concreto: concierto, comida, oferta, conferencia.</p><div class="rejilla">
+<article data-familia="proposito" data-id="FL-21" data-nombre="Concierto duotono">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-21</span>
+    <h2>Concierto duotono</h2>
+    <p class="produce">Foto en duotono de dos colores intensos y tipografía condensada enorme.</p>
+    <p class="ideal">Sirve para: Conciertos, DJ sets, lanzamientos de música.</p>
+    <details><summary>Prompt base</summary><pre>Concert flyer: dramatic duotone photo of {tema} in hot pink and deep blue, huge condensed uppercase headline &quot;{titulo}&quot;, line-up style text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, gritty texture. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Concert flyer: dramatic duotone photo of {tema} in hot pink and deep blue, huge condensed uppercase headline &quot;{titulo}&quot;, line-up style text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, gritty texture. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Concierto duotono: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-22" data-nombre="Fiesta de neón">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-22</span>
+    <h2>Fiesta de neón</h2>
+    <p class="produce">Letreros de neón que brillan sobre un fondo oscuro, humo y reflejos.</p>
+    <p class="ideal">Sirve para: Discotecas, fiestas nocturnas, bares.</p>
+    <details><summary>Prompt base</summary><pre>Nightclub party flyer: glowing neon tube lettering &quot;{titulo}&quot; on a dark brick wall, magenta and cyan glow, haze and reflections, neon outline of {tema}, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in bright sans-serif. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Nightclub party flyer: glowing neon tube lettering &quot;{titulo}&quot; on a dark brick wall, magenta and cyan glow, haze and reflections, neon outline of {tema}, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in bright sans-serif. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Fiesta de neón: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-23" data-nombre="Gastronómico">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-23</span>
+    <h2>Gastronómico</h2>
+    <p class="produce">Foto apetitosa del plato como protagonista, ingredientes que vuelan y precio destacado.</p>
+    <p class="ideal">Sirve para: Restaurantes, cafés, menús del día.</p>
+    <details><summary>Prompt base</summary><pre>Food flyer: mouth-watering close-up of {tema} as the hero, ingredients floating around, warm appetising lighting, rich dark background, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a round price-tag style badge &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Food flyer: mouth-watering close-up of {tema} as the hero, ingredients floating around, warm appetising lighting, rich dark background, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a round price-tag style badge &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Gastronómico: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-24" data-nombre="Oferta comercial">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-24</span>
+    <h2>Oferta comercial</h2>
+    <p class="produce">Producto recortado, gran cifra de descuento, sellos y colores de alto contraste.</p>
+    <p class="ideal">Sirve para: Tiendas, descuentos, temporadas de venta.</p>
+    <details><summary>Prompt base</summary><pre>Retail sale flyer: cut-out product shot of {tema}, huge discount-style headline &quot;{titulo}&quot;, bright red and yellow high-contrast palette, starburst stickers, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a strong call-to-action button &quot;{cta}&quot;. Clean and punchy. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Retail sale flyer: cut-out product shot of {tema}, huge discount-style headline &quot;{titulo}&quot;, bright red and yellow high-contrast palette, starburst stickers, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a strong call-to-action button &quot;{cta}&quot;. Clean and punchy. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Oferta comercial: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-25" data-nombre="Conferencia tech">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-25</span>
+    <h2>Conferencia tech</h2>
+    <p class="produce">Fondo oscuro, líneas y nodos, degradado de acento y jerarquía clara de datos.</p>
+    <p class="ideal">Sirve para: Charlas, webinars, eventos de tecnología.</p>
+    <details><summary>Prompt base</summary><pre>Tech conference flyer: dark navy background, subtle grid and network lines, glowing accent gradient, abstract 3D {tema} shape, clean modern sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a pill button &quot;{cta}&quot;, clear information hierarchy. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Tech conference flyer: dark navy background, subtle grid and network lines, glowing accent gradient, abstract 3D {tema} shape, clean modern sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a pill button &quot;{cta}&quot;, clear information hierarchy. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Conferencia tech: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-26" data-nombre="Infográfico">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-26</span>
+    <h2>Infográfico</h2>
+    <p class="produce">Íconos, pasos numerados y bloques de datos ordenados en secciones.</p>
+    <p class="ideal">Sirve para: Talleres, programas, explicar un proceso.</p>
+    <details><summary>Prompt base</summary><pre>Infographic flyer: clear sections with numbered steps and flat icons about {tema}, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, consistent icon style, two-colour palette, clean grid and dividers. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Infographic flyer: clear sections with numbered steps and flat icons about {tema}, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, consistent icon style, two-colour palette, clean grid and dividers. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Infográfico: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-27" data-nombre="Tipográfico puro">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-27</span>
+    <h2>Tipográfico puro</h2>
+    <p class="produce">Solo texto: el titular gigante ocupa el flyer y el color hace el resto.</p>
+    <p class="ideal">Sirve para: Anuncios rápidos, frases, convocatorias.</p>
+    <details><summary>Prompt base</summary><pre>Pure typographic flyer, no images: headline &quot;{titulo}&quot; set huge and tightly kerned, filling most of the page, strong contrast of weights, solid bold background colour, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Only a tiny {tema} glyph as accent. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Pure typographic flyer, no images: headline &quot;{titulo}&quot; set huge and tightly kerned, filling most of the page, strong contrast of weights, solid bold background colour, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Only a tiny {tema} glyph as accent. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Tipográfico puro: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-28" data-nombre="Ilustración plana">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-28</span>
+    <h2>Ilustración plana</h2>
+    <p class="produce">Escena ilustrada con personajes y formas simples; el texto se integra a la ilustración.</p>
+    <p class="ideal">Sirve para: Eventos familiares, salud, educación.</p>
+    <details><summary>Prompt base</summary><pre>Flat illustrated flyer: friendly flat vector scene of people enjoying {tema}, simple shapes, soft grain, harmonious five-colour palette, headline &quot;{titulo}&quot; integrated in the scene, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Flat illustrated flyer: friendly flat vector scene of people enjoying {tema}, simple shapes, soft grain, harmonious five-colour palette, headline &quot;{titulo}&quot; integrated in the scene, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Ilustración plana: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-29" data-nombre="Cartel de cine">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-29</span>
+    <h2>Cartel de cine</h2>
+    <p class="produce">Imagen clave dramática, título con efecto y bloque de créditos abajo.</p>
+    <p class="ideal">Sirve para: Estrenos, lanzamientos, eventos con historia.</p>
+    <details><summary>Prompt base</summary><pre>Movie poster style flyer: dramatic cinematic key art of {tema}, moody lighting and atmosphere, bold title treatment &quot;{titulo}&quot;, tagline &quot;{subtitulo}&quot;, release-style line &quot;{fecha} · {lugar}&quot;, small credit block at the bottom with &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Movie poster style flyer: dramatic cinematic key art of {tema}, moody lighting and atmosphere, bold title treatment &quot;{titulo}&quot;, tagline &quot;{subtitulo}&quot;, release-style line &quot;{fecha} · {lugar}&quot;, small credit block at the bottom with &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Cartel de cine: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-30" data-nombre="Lujo">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-30</span>
+    <h2>Lujo</h2>
+    <p class="produce">Negro profundo, detalles dorados, serif fina y mucho aire.</p>
+    <p class="ideal">Sirve para: Galas, joyería, cenas exclusivas.</p>
+    <details><summary>Prompt base</summary><pre>Luxury flyer: deep black background, thin gold foil lines and monogram frame, elegant high-contrast serif headline &quot;{titulo}&quot;, spaced small caps &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a single refined photo of {tema} with soft spotlight. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Luxury flyer: deep black background, thin gold foil lines and monogram frame, elegant high-contrast serif headline &quot;{titulo}&quot;, spaced small caps &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a single refined photo of {tema} with soft spotlight. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Lujo: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="local"><h3>Gráfica popular y de nicho</h3><p class="nota">Estéticas con identidad propia, incluida la gráfica popular latinoamericana.</p><div class="rejilla">
+<article data-familia="local" data-id="FL-31" data-nombre="Cartel chicha">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-31</span>
+    <h2>Cartel chicha</h2>
+    <p class="produce">Letras fluorescentes sobre negro, mayúsculas de pincel y contornos de colores, como los afiches populares de Lima.</p>
+    <p class="ideal">Sirve para: Fiestas populares, conciertos de cumbia, gráfica callejera.</p>
+    <details><summary>Prompt base</summary><pre>Peruvian chicha street poster flyer: fluorescent pink, yellow, green and orange hand-painted block letters on a black background, letters with contrasting colour outlines, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a small {tema} silhouette. Screen-printed look. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Peruvian chicha street poster flyer: fluorescent pink, yellow, green and orange hand-painted block letters on a black background, letters with contrasting colour outlines, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a small {tema} silhouette. Screen-printed look. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Cartel chicha: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-32" data-nombre="Picó champetero">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-32</span>
+    <h2>Picó champetero</h2>
+    <p class="produce">Pintura de picó del Caribe colombiano: colores saturados, brillos, letras con sombra y escena tropical.</p>
+    <p class="ideal">Sirve para: Fiestas, champeta, eventos de la costa.</p>
+    <details><summary>Prompt base</summary><pre>Colombian Caribbean picó sound-system painting style flyer: saturated airbrushed colours, tropical sunset scene with {tema}, glossy 3D lettering &quot;{titulo}&quot; with drop shadows and highlights, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, sparkles and speaker motifs. Vibrant popular art. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Colombian Caribbean picó sound-system painting style flyer: saturated airbrushed colours, tropical sunset scene with {tema}, glossy 3D lettering &quot;{titulo}&quot; with drop shadows and highlights, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, sparkles and speaker motifs. Vibrant popular art. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Picó champetero: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-33" data-nombre="Tipos de madera">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-33</span>
+    <h2>Tipos de madera</h2>
+    <p class="produce">Cartel de feria impreso con tipos de madera: varias fuentes apiladas, papel envejecido y tinta irregular.</p>
+    <p class="ideal">Sirve para: Ferias, mercados campesinos, marcas tradicionales.</p>
+    <details><summary>Prompt base</summary><pre>Vintage letterpress wood-type poster flyer: stacked lines of mixed wood type fonts in different sizes, red and black ink on aged cream paper, uneven ink texture, headline &quot;{titulo}&quot;, lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, small woodcut of {tema}, decorative rules. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Vintage letterpress wood-type poster flyer: stacked lines of mixed wood type fonts in different sizes, red and black ink on aged cream paper, uneven ink texture, headline &quot;{titulo}&quot;, lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, small woodcut of {tema}, decorative rules. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Tipos de madera: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-34" data-nombre="Kawaii">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-34</span>
+    <h2>Kawaii</h2>
+    <p class="produce">Personajes tiernos con cara, stickers, pastel y tipografía redonda.</p>
+    <p class="ideal">Sirve para: Repostería, niños, tiendas de regalos.</p>
+    <details><summary>Prompt base</summary><pre>Kawaii flyer: cute smiling characters made from {tema}, sticker-style elements with white borders, pastel pink, mint and butter yellow, rounded bubbly headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, little sparkles and hearts. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Kawaii flyer: cute smiling characters made from {tema}, sticker-style elements with white borders, pastel pink, mint and butter yellow, rounded bubbly headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, little sparkles and hearts. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Kawaii: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-35" data-nombre="Orgánico y natural">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-35</span>
+    <h2>Orgánico y natural</h2>
+    <p class="produce">Formas suaves, tonos tierra, hojas y fotografía cálida con textura de papel.</p>
+    <p class="ideal">Sirve para: Productos naturales, yoga, ferias ecológicas.</p>
+    <details><summary>Prompt base</summary><pre>Organic eco flyer: soft blob shapes, earthy palette of sage, sand and terracotta, botanical leaves, warm natural photo of {tema}, gentle serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, recycled paper texture. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Organic eco flyer: soft blob shapes, earthy palette of sage, sand and terracotta, botanical leaves, warm natural photo of {tema}, gentle serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, recycled paper texture. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Orgánico y natural: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-36" data-nombre="Glitch y punk">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">FL-36</span>
+    <h2>Glitch y punk</h2>
+    <p class="produce">Fotocopia rota, cortes de señal, semitono grueso y titular con cinta adhesiva.</p>
+    <p class="ideal">Sirve para: Rock, skate, eventos alternativos.</p>
+    <details><summary>Prompt base</summary><pre>Punk glitch flyer: distorted digital glitch slices and RGB split over a coarse halftone photo of {tema}, safety pins and duct tape, scratched black and acid yellow palette, ripped headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Punk glitch flyer: distorted digital glitch slices and RGB split over a coarse halftone photo of {tema}, safety pins and duct tape, scratched black and acid yellow palette, ripped headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Glitch y punk: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section>
+<footer>
+  <p>Variables del prompt base: <code>{titulo}</code>, <code>{subtitulo}</code>, <code>{fecha}</code>, <code>{lugar}</code> y <code>{cta}</code> son los textos del flyer; <code>{tema}</code> es la imagen o el motivo central; <code>{formato}</code> la relación de aspecto. La ficha completa está en <code>prompts/biblioteca/flyer-estilos-google-flow.md</code>.</p>
+  <p>Estilos investigados y redactados por Claude el 2026-11-28 a partir de las tendencias de diseño gráfico de 2026 y de los movimientos clásicos del cartel.</p>
+</footer>
+<div id="aviso" role="status"></div>
+<script>
+  const aviso = document.getElementById('aviso');
+  function avisar(t) { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('ver'), 2600); }
+  async function copiar(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', async () => {
+    avisar(await copiar(b.dataset.texto) ? 'Prompt copiado' : 'Selecciona el texto y cópialo a mano');
+  }));
+  document.querySelectorAll('.elegir').forEach(b => b.addEventListener('click', async () => {
+    const a = b.closest('article');
+    document.querySelectorAll('article.elegido').forEach(x => x.classList.remove('elegido'));
+    a.classList.add('elegido');
+    const frase = `Usa el estilo ${a.dataset.id} ${a.dataset.nombre}`;
+    avisar(await copiar(frase) ? `Copiado: «${frase}». Pégalo en el chat con Claude.` : `Dile a Claude: «${frase}»`);
+  }));
+  let familia = 'todas';
+  const buscar = document.getElementById('buscar');
+  function filtrar() {
+    const q = buscar.value.trim().toLowerCase();
+    document.querySelectorAll('section[data-familia]').forEach(s => {
+      let visibles = 0;
+      s.querySelectorAll('article').forEach(a => {
+        const ok = (familia === 'todas' || a.dataset.familia === familia) && (!q || a.textContent.toLowerCase().includes(q));
+        a.classList.toggle('oculto', !ok); if (ok) visibles++;
+      });
+      s.classList.toggle('oculto', visibles === 0);
+    });
+  }
+  document.querySelectorAll('.filtro').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filtro').forEach(x => x.classList.remove('activo'));
+    b.classList.add('activo'); familia = b.dataset.f; filtrar();
+  }));
+  buscar.addEventListener('input', filtrar);
+</script>
+</body>
+</html>
