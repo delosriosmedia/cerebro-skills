@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos para Google Flow</title>
+<style>
+  :root {
+    --fondo: #f6f5f2; --tarjeta: #ffffff; --texto: #1c1b19; --suave: #5f5d58;
+    --borde: #e3e0d9; --acento: #b45309; --etiqueta: #fdf3e7; --media: #e9e6df; --codigo: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #141414; --tarjeta: #1e1e1e; --texto: #f1f0ec; --suave: #a9a7a1;
+      --borde: #2e2e2e; --acento: #f0a35e; --etiqueta: #2f2416; --media: #111; --codigo: #171717;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header, section, footer { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 32px; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.01em; }
+  header p { margin: 0 0 12px; color: var(--suave); max-width: 72ch; }
+  .barra { position: sticky; top: 0; z-index: 2; background: var(--fondo); padding: 10px 16px;
+    max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filtro, .copiar, .elegir { font: inherit; font-size: 14px; border: 1px solid var(--borde); background: var(--tarjeta);
+    color: var(--texto); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .filtro.activo { background: var(--acento); color: #fff; border-color: var(--acento); }
+  #buscar { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--borde);
+    background: var(--tarjeta); color: var(--texto); min-width: 0; flex: 1 1 160px; max-width: 260px; }
+  h3 { margin: 28px 0 2px; font-size: 20px; }
+  .nota { margin: 0 0 12px; color: var(--suave); font-size: 14px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  article { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column; }
+  article.elegido { outline: 3px solid var(--acento); }
+  .media { aspect-ratio: 3 / 4; background: var(--media); }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vacio { height: 100%; display: grid; place-items: center; color: var(--suave); font-size: 14px; }
+  .cuerpo { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .num { font-size: 12px; font-weight: 600; color: var(--acento); letter-spacing: .06em; }
+  h2 { margin: 0; font-size: 18px; }
+  .produce, .ideal { margin: 0; font-size: 14px; }
+  .ideal { color: var(--suave); }
+  details { font-size: 13px; }
+  summary { cursor: pointer; color: var(--acento); }
+  pre { white-space: pre-wrap; background: var(--codigo); border-radius: 8px; padding: 8px; margin: 6px 0;
+    font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .pedido { margin: auto 0 0; padding: 8px 10px; background: var(--etiqueta); border-radius: 8px; font-size: 13px; }
+  .elegir { border-radius: 8px; }
+  #aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--texto); color: var(--fondo);
+    padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; max-width: calc(100% - 32px); }
+  #aviso.ver { opacity: 1; }
+  footer { padding: 28px 16px 40px; color: var(--suave); font-size: 14px; }
+  a { color: var(--acento); }
+  .oculto { display: none !important; }
+
+  .pestanas { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pestana { font: inherit; font-size: 15px; font-weight: 600; border: 1px solid var(--borde); background: var(--tarjeta);
+    color: var(--texto); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  .pestana[aria-selected="true"] { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
+  .panel { padding-top: 8px; }
+  .barra input[type=search] { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--borde);
+    background: var(--tarjeta); color: var(--texto); min-width: 0; flex: 1 1 160px; max-width: 260px; }
+  .panel footer { padding-top: 20px; }
+  .video { width: 100%; height: 80vh; border: 1px solid var(--borde); border-radius: 14px; background: var(--tarjeta); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Estilos para Google Flow y Nano Banana</h1>
+  <p>Todos los estilos en un solo lugar: 42 de imagen, 36 de flyer y los de video. Cada tarjeta trae su ejemplo, para qué sirve y el prompt base, que sirve igual en Google Flow y en la API de Gemini (Nano Banana). Elige uno y díselo a Claude por su nombre o su código.</p>
+</header>
+<div class="pestanas" role="tablist">
+  <button type="button" class="pestana" role="tab" data-panel="imagen" aria-selected="true">Imagen · 42</button>
+  <button type="button" class="pestana" role="tab" data-panel="flyer" aria-selected="false">Flyer · 36</button>
+  <button type="button" class="pestana" role="tab" data-panel="video" aria-selected="false">Video</button>
+</div>
+<div class="panel" id="imagen" role="tabpanel"><div class="barra"><button type="button" class="filtro activo" data-f="todas">Todas</button><button type="button" class="filtro" data-f="mano">Dibujo y pintura a mano</button><button type="button" class="filtro" data-f="grabado">Grabado e impresión</button><button type="button" class="filtro" data-f="digital">Ilustración digital</button><button type="button" class="filtro" data-f="tresd">3D y miniatura</button><button type="button" class="filtro" data-f="foto">Fotografía</button><button type="button" class="filtro" data-f="tecnico">Técnico y explicativo</button><input id="buscar" type="search" placeholder="Buscar estilo" aria-label="Buscar estilo"></div>
+<section data-familia="mano"><h3>Dibujo y pintura a mano</h3><p class="nota">Los ocho primeros son los estilos de dibujo de la galería de video: aquí sirven para crear la imagen fija de partida.</p><div class="rejilla">
+<article data-familia="mano" data-id="IM-01" data-nombre="Van Gogh Oil">
+  <div class="media"><img loading="lazy" src="muestras/IM-01.jpg" alt="Ejemplo del estilo Van Gogh Oil"></div>
+  <div class="cuerpo">
+    <span class="num">IM-01 · también en video (IA-01)</span>
+    <h2>Van Gogh Oil</h2>
+    <p class="produce">Óleo empastado con pinceladas direccionales y cielo en remolino azul y amarillo.</p>
+    <p class="ideal">Sirve para: Retratos, homenajes, piezas emotivas.</p>
+    <details><summary>Prompt base</summary><pre>Oil painting in the style of Van Gogh: thick impasto, visible directional brushstrokes, swirling blue and yellow sky. {sujeto} in {escenario}. Every surface, including skin and clothes, keeps the paint texture. Warm lamplight against a deep night blue. {formato}. Oil on canvas texture throughout.</pre>
+      <button type="button" class="copiar" data-texto="Oil painting in the style of Van Gogh: thick impasto, visible directional brushstrokes, swirling blue and yellow sky. {sujeto} in {escenario}. Every surface, including skin and clothes, keeps the paint texture. Warm lamplight against a deep night blue. {formato}. Oil on canvas texture throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Van Gogh Oil: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-02" data-nombre="Ink Wash">
+  <div class="media"><img loading="lazy" src="muestras/IM-02.jpg" alt="Ejemplo del estilo Ink Wash"></div>
+  <div class="cuerpo">
+    <span class="num">IM-02 · también en video (IA-02)</span>
+    <h2>Ink Wash</h2>
+    <p class="produce">Tinta china negra y gris sobre papel de arroz, bordes húmedos y mucho espacio vacío.</p>
+    <p class="ideal">Sirve para: Historias tranquilas, naturaleza, tradición.</p>
+    <details><summary>Prompt base</summary><pre>1960s Chinese ink wash painting on rice paper: black and grey sumi ink, soft wet edges, visible paper fibres, generous empty space. {sujeto} in {escenario}. Background mountains and mist as pale washes; one small red seal stamp in a corner. {formato}. Hand-brushed ink on rice paper throughout.</pre>
+      <button type="button" class="copiar" data-texto="1960s Chinese ink wash painting on rice paper: black and grey sumi ink, soft wet edges, visible paper fibres, generous empty space. {sujeto} in {escenario}. Background mountains and mist as pale washes; one small red seal stamp in a corner. {formato}. Hand-brushed ink on rice paper throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Ink Wash: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-03" data-nombre="Surreal Cut-Out">
+  <div class="media"><img loading="lazy" src="muestras/IM-03.jpg" alt="Ejemplo del estilo Surreal Cut-Out"></div>
+  <div class="cuerpo">
+    <span class="num">IM-03 · también en video (IA-03)</span>
+    <h2>Surreal Cut-Out</h2>
+    <p class="produce">Recorte de papel de los 70 con plumilla, paisaje orgánico extraño y paleta apagada.</p>
+    <p class="ideal">Sirve para: Ideas raras, ciencia ficción, intros llamativas.</p>
+    <details><summary>Prompt base</summary><pre>1970s surreal sci-fi cut-out illustration: flat paper cut-out shapes with visible paper joints, fine pen hatching, muted blue, ochre and red palette, strange organic landscape. {sujeto} in {escenario}, reimagined as a dreamlike alien world. {formato}. Hand-drawn, hand-cut paper look throughout.</pre>
+      <button type="button" class="copiar" data-texto="1970s surreal sci-fi cut-out illustration: flat paper cut-out shapes with visible paper joints, fine pen hatching, muted blue, ochre and red palette, strange organic landscape. {sujeto} in {escenario}, reimagined as a dreamlike alien world. {formato}. Hand-drawn, hand-cut paper look throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Surreal Cut-Out: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-04" data-nombre="Rotoscope">
+  <div class="media"><img loading="lazy" src="muestras/IM-04.jpg" alt="Ejemplo del estilo Rotoscope"></div>
+  <div class="cuerpo">
+    <span class="num">IM-04 · también en video (IA-04)</span>
+    <h2>Rotoscope</h2>
+    <p class="produce">Personas y poses reales calcadas con contornos de tinta y rellenos planos de paleta corta.</p>
+    <p class="ideal">Sirve para: Escenas cotidianas con tono de sueño.</p>
+    <details><summary>Prompt base</summary><pre>Rotoscope illustration: realistic proportions traced by hand, wobbling ink outlines, flat colour fills in a limited palette, rain and reflections as flat painted shapes. {sujeto} in {escenario}. Moody evening light. {formato}. Traced, hand-drawn look throughout.</pre>
+      <button type="button" class="copiar" data-texto="Rotoscope illustration: realistic proportions traced by hand, wobbling ink outlines, flat colour fills in a limited palette, rain and reflections as flat painted shapes. {sujeto} in {escenario}. Moody evening light. {formato}. Traced, hand-drawn look throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Rotoscope: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-05" data-nombre="Manuscript">
+  <div class="media"><img loading="lazy" src="muestras/IM-05.jpg" alt="Ejemplo del estilo Manuscript"></div>
+  <div class="cuerpo">
+    <span class="num">IM-05 · también en video (IA-05)</span>
+    <h2>Manuscript</h2>
+    <p class="produce">Página iluminada medieval: nudos celtas, pan de oro y pigmentos sobre vitela.</p>
+    <p class="ideal">Sirve para: Mitos, historias, marcas con herencia.</p>
+    <details><summary>Prompt base</summary><pre>Illuminated medieval manuscript page: Celtic knotwork border, gold leaf that catches the light, rich green, red and ochre pigments on aged vellum. {sujeto} in {escenario}, drawn as flat figures inside the page. {formato}. Hand-illuminated manuscript look throughout.</pre>
+      <button type="button" class="copiar" data-texto="Illuminated medieval manuscript page: Celtic knotwork border, gold leaf that catches the light, rich green, red and ochre pigments on aged vellum. {sujeto} in {escenario}, drawn as flat figures inside the page. {formato}. Hand-illuminated manuscript look throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Manuscript: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-06" data-nombre="Comic 3D">
+  <div class="media"><img loading="lazy" src="muestras/IM-06.jpg" alt="Ejemplo del estilo Comic 3D"></div>
+  <div class="cuerpo">
+    <span class="num">IM-06 · también en video (IA-06)</span>
+    <h2>Comic 3D</h2>
+    <p class="produce">3D estilizado impreso como cómic: contorno grueso, puntos de semitono, color corrido.</p>
+    <p class="ideal">Sirve para: Acción, deportes, energía.</p>
+    <details><summary>Prompt base</summary><pre>Stylized 3D render printed as a comic book: bold ink outlines, halftone dot shading, slightly misregistered colour plates, speed lines. {sujeto} in {escenario}, dynamic low angle. {formato}. Printed comic book texture throughout.</pre>
+      <button type="button" class="copiar" data-texto="Stylized 3D render printed as a comic book: bold ink outlines, halftone dot shading, slightly misregistered colour plates, speed lines. {sujeto} in {escenario}, dynamic low angle. {formato}. Printed comic book texture throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Comic 3D: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-07" data-nombre="Needle Felt">
+  <div class="media"><img loading="lazy" src="muestras/IM-07.jpg" alt="Ejemplo del estilo Needle Felt"></div>
+  <div class="cuerpo">
+    <span class="num">IM-07 · también en video (IA-07)</span>
+    <h2>Needle Felt</h2>
+    <p class="produce">Miniatura de lana afieltrada en un set macro con poca profundidad de campo.</p>
+    <p class="ideal">Sirve para: Ternura, productos artesanales, infancia.</p>
+    <details><summary>Prompt base</summary><pre>Needle-felted wool miniature on a handmade macro set: visible wool fibres, felt props, tiny handmade imperfections, shallow depth of field, soft warm practical lighting. {sujeto} in {escenario}, all made of felt. Macro lens. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Needle-felted wool miniature on a handmade macro set: visible wool fibres, felt props, tiny handmade imperfections, shallow depth of field, soft warm practical lighting. {sujeto} in {escenario}, all made of felt. Macro lens. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Needle Felt: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-08" data-nombre="Colored Pencil">
+  <div class="media"><img loading="lazy" src="muestras/IM-08.jpg" alt="Ejemplo del estilo Colored Pencil"></div>
+  <div class="cuerpo">
+    <span class="num">IM-08 · también en video (IA-08)</span>
+    <h2>Colored Pencil</h2>
+    <p class="produce">Lápiz de color suave con grano de papel y achurado liviano en tonos pastel.</p>
+    <p class="ideal">Sirve para: Recuerdos, mensajes cálidos, cuentos.</p>
+    <details><summary>Prompt base</summary><pre>Coloured pencil drawing: soft crayon strokes, visible paper grain, light cross-hatching, gentle pastel palette, white paper showing through. {sujeto} in {escenario}. {formato}. Hand-drawn coloured pencil on paper throughout.</pre>
+      <button type="button" class="copiar" data-texto="Coloured pencil drawing: soft crayon strokes, visible paper grain, light cross-hatching, gentle pastel palette, white paper showing through. {sujeto} in {escenario}. {formato}. Hand-drawn coloured pencil on paper throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Colored Pencil: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-09" data-nombre="Acuarela suelta">
+  <div class="media"><img loading="lazy" src="muestras/IM-09.jpg" alt="Ejemplo del estilo Acuarela suelta"></div>
+  <div class="cuerpo">
+    <span class="num">IM-09</span>
+    <h2>Acuarela suelta</h2>
+    <p class="produce">Manchas de acuarela que se funden, bordes que sangran y papel blanco que respira.</p>
+    <p class="ideal">Sirve para: Viajes, gastronomía, invitaciones, blogs.</p>
+    <details><summary>Prompt base</summary><pre>Loose watercolor illustration: transparent washes that bleed into each other, soft blooms, pencil underdrawing visible, lots of white cold-press paper. {sujeto} in {escenario}. Fresh, airy palette. {formato}. Watercolor on textured paper throughout.</pre>
+      <button type="button" class="copiar" data-texto="Loose watercolor illustration: transparent washes that bleed into each other, soft blooms, pencil underdrawing visible, lots of white cold-press paper. {sujeto} in {escenario}. Fresh, airy palette. {formato}. Watercolor on textured paper throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Acuarela suelta: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-10" data-nombre="Gouache de cuento">
+  <div class="media"><img loading="lazy" src="muestras/IM-10.jpg" alt="Ejemplo del estilo Gouache de cuento"></div>
+  <div class="cuerpo">
+    <span class="num">IM-10</span>
+    <h2>Gouache de cuento</h2>
+    <p class="produce">Gouache mate de libro infantil, formas redondas y colores planos cálidos.</p>
+    <p class="ideal">Sirve para: Cuentos, material educativo, marcas familiares.</p>
+    <details><summary>Prompt base</summary><pre>Children&#x27;s picture book illustration in matte gouache: rounded simple shapes, flat opaque colour with dry-brush texture, warm limited palette, gentle storybook charm. {sujeto} in {escenario}. {formato}. Painted gouache on paper throughout.</pre>
+      <button type="button" class="copiar" data-texto="Children&#x27;s picture book illustration in matte gouache: rounded simple shapes, flat opaque colour with dry-brush texture, warm limited palette, gentle storybook charm. {sujeto} in {escenario}. {formato}. Painted gouache on paper throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Gouache de cuento: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-11" data-nombre="Carboncillo">
+  <div class="media"><img loading="lazy" src="muestras/IM-11.jpg" alt="Ejemplo del estilo Carboncillo"></div>
+  <div class="cuerpo">
+    <span class="num">IM-11</span>
+    <h2>Carboncillo</h2>
+    <p class="produce">Boceto en carboncillo con trazos rápidos, difuminado con el dedo y papel crema.</p>
+    <p class="ideal">Sirve para: Retratos íntimos, bocetos de concepto, piezas sobrias.</p>
+    <details><summary>Prompt base</summary><pre>Charcoal sketch on cream paper: expressive quick strokes, smudged soft shadows, white chalk highlights, unfinished edges fading into the paper. {sujeto} in {escenario}. {formato}. Charcoal and chalk texture throughout.</pre>
+      <button type="button" class="copiar" data-texto="Charcoal sketch on cream paper: expressive quick strokes, smudged soft shadows, white chalk highlights, unfinished edges fading into the paper. {sujeto} in {escenario}. {formato}. Charcoal and chalk texture throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Carboncillo: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="mano" data-id="IM-12" data-nombre="Claroscuro barroco">
+  <div class="media"><img loading="lazy" src="muestras/IM-12.jpg" alt="Ejemplo del estilo Claroscuro barroco"></div>
+  <div class="cuerpo">
+    <span class="num">IM-12</span>
+    <h2>Claroscuro barroco</h2>
+    <p class="produce">Óleo clásico con luz lateral dura, fondo oscuro y tonos tierra.</p>
+    <p class="ideal">Sirve para: Retratos solemnes, premios, piezas de prestigio.</p>
+    <details><summary>Prompt base</summary><pre>Baroque chiaroscuro oil painting: strong single side light, deep dark background, earthy browns and golds, fine glazing, cracked varnish texture. {sujeto} in {escenario}, rendered like an old master portrait. {formato}. Classical oil painting throughout.</pre>
+      <button type="button" class="copiar" data-texto="Baroque chiaroscuro oil painting: strong single side light, deep dark background, earthy browns and golds, fine glazing, cracked varnish texture. {sujeto} in {escenario}, rendered like an old master portrait. {formato}. Classical oil painting throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Claroscuro barroco: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="grabado"><h3>Grabado e impresión</h3><p class="nota">Texturas de tinta, papel y tramas de imprenta.</p><div class="rejilla">
+<article data-familia="grabado" data-id="IM-13" data-nombre="Ukiyo-e">
+  <div class="media"><img loading="lazy" src="muestras/IM-13.jpg" alt="Ejemplo del estilo Ukiyo-e"></div>
+  <div class="cuerpo">
+    <span class="num">IM-13</span>
+    <h2>Ukiyo-e</h2>
+    <p class="produce">Grabado japonés en madera: contornos finos, colores planos y nubes estilizadas.</p>
+    <p class="ideal">Sirve para: Paisajes, viajes, piezas con aire oriental.</p>
+    <details><summary>Prompt base</summary><pre>Japanese ukiyo-e woodblock print: fine black key lines, flat areas of indigo, vermilion and pale green, stylized clouds and waves, wood grain visible in the colour fields, washi paper texture. {sujeto} in {escenario}. {formato}. Woodblock print texture throughout.</pre>
+      <button type="button" class="copiar" data-texto="Japanese ukiyo-e woodblock print: fine black key lines, flat areas of indigo, vermilion and pale green, stylized clouds and waves, wood grain visible in the colour fields, washi paper texture. {sujeto} in {escenario}. {formato}. Woodblock print texture throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Ukiyo-e: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="grabado" data-id="IM-14" data-nombre="Linograbado">
+  <div class="media"><img loading="lazy" src="muestras/IM-14.jpg" alt="Ejemplo del estilo Linograbado"></div>
+  <div class="cuerpo">
+    <span class="num">IM-14</span>
+    <h2>Linograbado</h2>
+    <p class="produce">Tinta negra con marcas de gubia, alto contraste y uno o dos colores.</p>
+    <p class="ideal">Sirve para: Afiches, etiquetas artesanales, causas sociales.</p>
+    <details><summary>Prompt base</summary><pre>Linocut print: bold carved black ink, visible gouge marks, high contrast, one extra colour in terracotta, slightly uneven ink coverage on off-white paper. {sujeto} in {escenario}. {formato}. Hand-printed linocut throughout.</pre>
+      <button type="button" class="copiar" data-texto="Linocut print: bold carved black ink, visible gouge marks, high contrast, one extra colour in terracotta, slightly uneven ink coverage on off-white paper. {sujeto} in {escenario}. {formato}. Hand-printed linocut throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Linograbado: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="grabado" data-id="IM-15" data-nombre="Risografía">
+  <div class="media"><img loading="lazy" src="muestras/IM-15.jpg" alt="Ejemplo del estilo Risografía"></div>
+  <div class="cuerpo">
+    <span class="num">IM-15</span>
+    <h2>Risografía</h2>
+    <p class="produce">Dos o tres tintas fluorescentes superpuestas, grano y registro corrido.</p>
+    <p class="ideal">Sirve para: Fanzines, eventos culturales, merch.</p>
+    <details><summary>Prompt base</summary><pre>Risograph print in fluorescent pink, teal and yellow: overlapping translucent ink layers, grainy texture, slight misregistration, flat graphic shapes. {sujeto} in {escenario}. {formato}. Riso printed on uncoated paper throughout.</pre>
+      <button type="button" class="copiar" data-texto="Risograph print in fluorescent pink, teal and yellow: overlapping translucent ink layers, grainy texture, slight misregistration, flat graphic shapes. {sujeto} in {escenario}. {formato}. Riso printed on uncoated paper throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Risografía: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="grabado" data-id="IM-16" data-nombre="Serigrafía pop">
+  <div class="media"><img loading="lazy" src="muestras/IM-16.jpg" alt="Ejemplo del estilo Serigrafía pop"></div>
+  <div class="cuerpo">
+    <span class="num">IM-16</span>
+    <h2>Serigrafía pop</h2>
+    <p class="produce">Pop art de serigrafía: colores saturados planos y puntos ampliados.</p>
+    <p class="ideal">Sirve para: Promociones, piezas atrevidas, producto como ícono.</p>
+    <details><summary>Prompt base</summary><pre>1960s pop art screen print: saturated flat colours, enlarged Ben-Day dots, thick black outlines, slightly offset colour layers. {sujeto} in {escenario}. {formato}. Silkscreen poster texture throughout.</pre>
+      <button type="button" class="copiar" data-texto="1960s pop art screen print: saturated flat colours, enlarged Ben-Day dots, thick black outlines, slightly offset colour layers. {sujeto} in {escenario}. {formato}. Silkscreen poster texture throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Serigrafía pop: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="grabado" data-id="IM-17" data-nombre="Póster art déco">
+  <div class="media"><img loading="lazy" src="muestras/IM-17.jpg" alt="Ejemplo del estilo Póster art déco"></div>
+  <div class="cuerpo">
+    <span class="num">IM-17</span>
+    <h2>Póster art déco</h2>
+    <p class="produce">Afiche de viaje de los años 30: geometría elegante, degradados suaves y dorado.</p>
+    <p class="ideal">Sirve para: Turismo, hoteles, eventos de gala.</p>
+    <details><summary>Prompt base</summary><pre>1930s Art Deco travel poster: elegant geometric forms, sunburst rays, smooth airbrushed gradients, gold, teal and cream palette, strong vertical composition, space for a title at the top. {sujeto} in {escenario}. {formato}. Lithographic poster texture throughout.</pre>
+      <button type="button" class="copiar" data-texto="1930s Art Deco travel poster: elegant geometric forms, sunburst rays, smooth airbrushed gradients, gold, teal and cream palette, strong vertical composition, space for a title at the top. {sujeto} in {escenario}. {formato}. Lithographic poster texture throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Póster art déco: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="grabado" data-id="IM-18" data-nombre="Póster suizo">
+  <div class="media"><img loading="lazy" src="muestras/IM-18.jpg" alt="Ejemplo del estilo Póster suizo"></div>
+  <div class="cuerpo">
+    <span class="num">IM-18</span>
+    <h2>Póster suizo</h2>
+    <p class="produce">Diseño suizo: retícula, figuras geométricas, foto recortada y tipografía grotesca.</p>
+    <p class="ideal">Sirve para: Conferencias, marcas de tecnología, carteles de eventos.</p>
+    <details><summary>Prompt base</summary><pre>Swiss International Style poster: strict grid, bold geometric shapes, a cut-out photograph of {sujeto}, large sans-serif headline &quot;{texto}&quot;, red, black and off-white palette, generous white space. Setting hinted by {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Swiss International Style poster: strict grid, bold geometric shapes, a cut-out photograph of {sujeto}, large sans-serif headline &quot;{texto}&quot;, red, black and off-white palette, generous white space. Setting hinted by {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Póster suizo: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="digital"><h3>Ilustración digital</h3><p class="nota">Estilos limpios para redes, marcas y piezas editoriales.</p><div class="rejilla">
+<article data-familia="digital" data-id="IM-19" data-nombre="Vector plano editorial">
+  <div class="media"><img loading="lazy" src="muestras/IM-19.jpg" alt="Ejemplo del estilo Vector plano editorial"></div>
+  <div class="cuerpo">
+    <span class="num">IM-19</span>
+    <h2>Vector plano editorial</h2>
+    <p class="produce">Ilustración vectorial plana con formas simples, grano sutil y paleta corta.</p>
+    <p class="ideal">Sirve para: Blogs, presentaciones, carruseles explicativos.</p>
+    <details><summary>Prompt base</summary><pre>Flat vector editorial illustration: simple geometric shapes, no outlines, subtle grain texture, limited palette of five harmonious colours, clean negative space. {sujeto} in {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Flat vector editorial illustration: simple geometric shapes, no outlines, subtle grain texture, limited palette of five harmonious colours, clean negative space. {sujeto} in {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Vector plano editorial: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="digital" data-id="IM-20" data-nombre="Línea clara">
+  <div class="media"><img loading="lazy" src="muestras/IM-20.jpg" alt="Ejemplo del estilo Línea clara"></div>
+  <div class="cuerpo">
+    <span class="num">IM-20</span>
+    <h2>Línea clara</h2>
+    <p class="produce">Cómic europeo de línea clara: contorno uniforme, colores planos y fondos detallados.</p>
+    <p class="ideal">Sirve para: Historias de viaje, aventuras, ilustración narrativa.</p>
+    <details><summary>Prompt base</summary><pre>Ligne claire European comic illustration: clean uniform black outlines, flat bright colours without shading, detailed backgrounds, crisp daylight. {sujeto} in {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Ligne claire European comic illustration: clean uniform black outlines, flat bright colours without shading, detailed backgrounds, crisp daylight. {sujeto} in {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Línea clara: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="digital" data-id="IM-21" data-nombre="Anime de los 90">
+  <div class="media"><img loading="lazy" src="muestras/IM-21.jpg" alt="Ejemplo del estilo Anime de los 90"></div>
+  <div class="cuerpo">
+    <span class="num">IM-21</span>
+    <h2>Anime de los 90</h2>
+    <p class="produce">Fotograma de anime en celuloide: sombras de dos tonos y fondo pintado a mano.</p>
+    <p class="ideal">Sirve para: Piezas juveniles, nostalgia, música.</p>
+    <details><summary>Prompt base</summary><pre>1990s cel-shaded anime still: two-tone cel shading, hand-painted watercolor background, soft film grain, warm sunset light, slight chromatic blur. {sujeto} in {escenario}. {formato}. Original character design.</pre>
+      <button type="button" class="copiar" data-texto="1990s cel-shaded anime still: two-tone cel shading, hand-painted watercolor background, soft film grain, warm sunset light, slight chromatic blur. {sujeto} in {escenario}. {formato}. Original character design.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Anime de los 90: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="digital" data-id="IM-22" data-nombre="Pixel art 16 bits">
+  <div class="media"><img loading="lazy" src="muestras/IM-22.jpg" alt="Ejemplo del estilo Pixel art 16 bits"></div>
+  <div class="cuerpo">
+    <span class="num">IM-22</span>
+    <h2>Pixel art 16 bits</h2>
+    <p class="produce">Escena de videojuego de 16 bits con píxeles visibles y paleta limitada.</p>
+    <p class="ideal">Sirve para: Gaming, tecnología con humor, nostalgia.</p>
+    <details><summary>Prompt base</summary><pre>16-bit pixel art scene: crisp visible pixels, limited 32-colour palette, dithered shading, side view like a retro game level. {sujeto} in {escenario}. {formato}. Pixel-perfect, no anti-aliasing.</pre>
+      <button type="button" class="copiar" data-texto="16-bit pixel art scene: crisp visible pixels, limited 32-colour palette, dithered shading, side view like a retro game level. {sujeto} in {escenario}. {formato}. Pixel-perfect, no anti-aliasing.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Pixel art 16 bits: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="digital" data-id="IM-23" data-nombre="Sticker">
+  <div class="media"><img loading="lazy" src="muestras/IM-23.jpg" alt="Ejemplo del estilo Sticker"></div>
+  <div class="cuerpo">
+    <span class="num">IM-23</span>
+    <h2>Sticker</h2>
+    <p class="produce">Personaje u objeto como pegatina con borde blanco grueso y sombra suave.</p>
+    <p class="ideal">Sirve para: Stickers de WhatsApp, merch, mascotas de marca.</p>
+    <details><summary>Prompt base</summary><pre>Die-cut sticker illustration: {sujeto}, bold clean outlines, vibrant flat colours with soft cel shading, thick white border around the shape, subtle drop shadow, plain light grey background. A small hint of {escenario} inside the sticker. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Die-cut sticker illustration: {sujeto}, bold clean outlines, vibrant flat colours with soft cel shading, thick white border around the shape, subtle drop shadow, plain light grey background. A small hint of {escenario} inside the sticker. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Sticker: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="digital" data-id="IM-24" data-nombre="Línea de un trazo">
+  <div class="media"><img loading="lazy" src="muestras/IM-24.jpg" alt="Ejemplo del estilo Línea de un trazo"></div>
+  <div class="cuerpo">
+    <span class="num">IM-24</span>
+    <h2>Línea de un trazo</h2>
+    <p class="produce">Dibujo de una sola línea continua sobre fondo liso, con un acento de color.</p>
+    <p class="ideal">Sirve para: Logos, invitaciones, piezas minimalistas.</p>
+    <details><summary>Prompt base</summary><pre>Minimalist continuous single-line drawing: one unbroken black line forms {sujeto}, one soft colour blob as accent, plain warm off-white background, lots of empty space. Only a hint of {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Minimalist continuous single-line drawing: one unbroken black line forms {sujeto}, one soft colour blob as accent, plain warm off-white background, lots of empty space. Only a hint of {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Línea de un trazo: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="digital" data-id="IM-25" data-nombre="Synthwave">
+  <div class="media"><img loading="lazy" src="muestras/IM-25.jpg" alt="Ejemplo del estilo Synthwave"></div>
+  <div class="cuerpo">
+    <span class="num">IM-25</span>
+    <h2>Synthwave</h2>
+    <p class="produce">Atardecer retro de los 80: sol rayado, cuadrícula neón y degradado magenta.</p>
+    <p class="ideal">Sirve para: Música, eventos nocturnos, tecnología retro.</p>
+    <details><summary>Prompt base</summary><pre>1980s synthwave artwork: striped retro sun on the horizon, neon magenta and cyan grid, purple gradient sky, chrome highlights, VHS scanlines. {sujeto} in {escenario}, reimagined at dusk. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="1980s synthwave artwork: striped retro sun on the horizon, neon magenta and cyan grid, purple gradient sky, chrome highlights, VHS scanlines. {sujeto} in {escenario}, reimagined at dusk. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Synthwave: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="tresd"><h3>3D y miniatura</h3><p class="nota">Volumen, materiales y escenas a escala de juguete.</p><div class="rejilla">
+<article data-familia="tresd" data-id="IM-26" data-nombre="Plastilina">
+  <div class="media"><img loading="lazy" src="muestras/IM-26.jpg" alt="Ejemplo del estilo Plastilina"></div>
+  <div class="cuerpo">
+    <span class="num">IM-26</span>
+    <h2>Plastilina</h2>
+    <p class="produce">Personajes y escenario de plastilina con huellas de dedos y luz suave.</p>
+    <p class="ideal">Sirve para: Explicativos amables, publicidad con humor.</p>
+    <details><summary>Prompt base</summary><pre>Claymation scene: everything sculpted in plasticine with visible fingerprints and tool marks, rounded chunky shapes, soft studio lighting, shallow depth of field. {sujeto} in {escenario}. {formato}. Handmade clay look throughout.</pre>
+      <button type="button" class="copiar" data-texto="Claymation scene: everything sculpted in plasticine with visible fingerprints and tool marks, rounded chunky shapes, soft studio lighting, shallow depth of field. {sujeto} in {escenario}. {formato}. Handmade clay look throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Plastilina: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tresd" data-id="IM-27" data-nombre="Diorama isométrico">
+  <div class="media"><img loading="lazy" src="muestras/IM-27.jpg" alt="Ejemplo del estilo Diorama isométrico"></div>
+  <div class="cuerpo">
+    <span class="num">IM-27</span>
+    <h2>Diorama isométrico</h2>
+    <p class="produce">Escena en miniatura sobre un bloque isométrico, como una maqueta de juguete.</p>
+    <p class="ideal">Sirve para: Mostrar un lugar, un negocio o un proceso completo.</p>
+    <details><summary>Prompt base</summary><pre>Isometric 3D diorama: a cut-out square block of land floating on a soft pastel background, {escenario} in miniature with {sujeto} as a tiny figure, soft global illumination, clean low-poly details, toy-like materials. 45-degree isometric camera. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Isometric 3D diorama: a cut-out square block of land floating on a soft pastel background, {escenario} in miniature with {sujeto} as a tiny figure, soft global illumination, clean low-poly details, toy-like materials. 45-degree isometric camera. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Diorama isométrico: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tresd" data-id="IM-28" data-nombre="3D cartoon">
+  <div class="media"><div class="vacio">Ejemplo pendiente</div></div>
+  <div class="cuerpo">
+    <span class="num">IM-28</span>
+    <h2>3D cartoon</h2>
+    <p class="produce">Render 3D estilizado de caricatura: personaje expresivo de proporciones redondeadas, piel suave y luz cinematográfica.</p>
+    <p class="ideal">Sirve para: Mascotas, historias familiares, publicidad emotiva.</p>
+    <details><summary>Prompt base</summary><pre>Stylized 3D cartoon render: expressive original character with rounded, slightly exaggerated proportions, soft subsurface skin, detailed fabric, warm cinematic rim light, rich depth of field. {sujeto} in {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Stylized 3D cartoon render: expressive original character with rounded, slightly exaggerated proportions, soft subsurface skin, detailed fabric, warm cinematic rim light, rich depth of field. {sujeto} in {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo 3D cartoon: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tresd" data-id="IM-29" data-nombre="Papel en capas">
+  <div class="media"><img loading="lazy" src="muestras/IM-29.jpg" alt="Ejemplo del estilo Papel en capas"></div>
+  <div class="cuerpo">
+    <span class="num">IM-29</span>
+    <h2>Papel en capas</h2>
+    <p class="produce">Escena de papel cortado en capas con sombras reales entre ellas.</p>
+    <p class="ideal">Sirve para: Portadas, temporadas, causas ambientales.</p>
+    <details><summary>Prompt base</summary><pre>Layered paper-cut art: multiple stacked layers of coloured cardstock, real soft shadows between layers, clean cut edges, shadow-box depth, gentle top light. {sujeto} in {escenario}. {formato}. Handmade papercraft throughout.</pre>
+      <button type="button" class="copiar" data-texto="Layered paper-cut art: multiple stacked layers of coloured cardstock, real soft shadows between layers, clean cut edges, shadow-box depth, gentle top light. {sujeto} in {escenario}. {formato}. Handmade papercraft throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Papel en capas: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tresd" data-id="IM-30" data-nombre="Tilt-shift">
+  <div class="media"><img loading="lazy" src="muestras/IM-30.jpg" alt="Ejemplo del estilo Tilt-shift"></div>
+  <div class="cuerpo">
+    <span class="num">IM-30</span>
+    <h2>Tilt-shift</h2>
+    <p class="produce">Foto real que parece maqueta: desenfoque arriba y abajo y colores saturados.</p>
+    <p class="ideal">Sirve para: Ciudades, eventos, turismo con encanto.</p>
+    <details><summary>Prompt base</summary><pre>Tilt-shift miniature photograph: high viewpoint looking down, strong blur at the top and bottom of the frame, a thin sharp band in the middle, saturated toy-like colours, bright sunlight. {sujeto} in {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Tilt-shift miniature photograph: high viewpoint looking down, strong blur at the top and bottom of the frame, a thin sharp band in the middle, saturated toy-like colours, bright sunlight. {sujeto} in {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Tilt-shift: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tresd" data-id="IM-31" data-nombre="Cristal y cromo">
+  <div class="media"><img loading="lazy" src="muestras/IM-31.jpg" alt="Ejemplo del estilo Cristal y cromo"></div>
+  <div class="cuerpo">
+    <span class="num">IM-31</span>
+    <h2>Cristal y cromo</h2>
+    <p class="produce">Render 3D de vidrio esmerilado y cromo, con refracciones y fondo degradado.</p>
+    <p class="ideal">Sirve para: Tecnología, apps, íconos y portadas de producto digital.</p>
+    <details><summary>Prompt base</summary><pre>Premium 3D render in frosted glass and polished chrome: soft refractions, iridescent edges, floating objects, smooth gradient background in blue and violet, studio lighting, clean minimal composition. {sujeto} reimagined as glass sculpture, hint of {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Premium 3D render in frosted glass and polished chrome: soft refractions, iridescent edges, floating objects, smooth gradient background in blue and violet, studio lighting, clean minimal composition. {sujeto} reimagined as glass sculpture, hint of {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Cristal y cromo: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="foto"><h3>Fotografía</h3><p class="nota">Imágenes que se leen como tomadas con cámara.</p><div class="rejilla">
+<article data-familia="foto" data-id="IM-32" data-nombre="Película de 35 mm">
+  <div class="media"><img loading="lazy" src="muestras/IM-32.jpg" alt="Ejemplo del estilo Película de 35 mm"></div>
+  <div class="cuerpo">
+    <span class="num">IM-32</span>
+    <h2>Película de 35 mm</h2>
+    <p class="produce">Foto analógica con grano, colores cálidos y luz natural de tarde.</p>
+    <p class="ideal">Sirve para: Lifestyle, marcas personales, nostalgia auténtica.</p>
+    <details><summary>Prompt base</summary><pre>35mm analog film photograph, warm colour negative stock: natural grain, soft highlights, gentle halation, golden hour light, candid moment, 50mm lens. {sujeto} in {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="35mm analog film photograph, warm colour negative stock: natural grain, soft highlights, gentle halation, golden hour light, candid moment, 50mm lens. {sujeto} in {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Película de 35 mm: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="foto" data-id="IM-33" data-nombre="Fotograma de cine">
+  <div class="media"><img loading="lazy" src="muestras/IM-33.jpg" alt="Ejemplo del estilo Fotograma de cine"></div>
+  <div class="cuerpo">
+    <span class="num">IM-33</span>
+    <h2>Fotograma de cine</h2>
+    <p class="produce">Plano de película anamórfica: formato ancho, destellos horizontales y color graduado.</p>
+    <p class="ideal">Sirve para: Portadas de video, campañas, narrativa visual.</p>
+    <details><summary>Prompt base</summary><pre>Cinematic film still shot on anamorphic lens: wide composition, horizontal lens flares, shallow depth of field, teal and amber colour grade, atmospheric haze, dramatic motivated lighting. {sujeto} in {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Cinematic film still shot on anamorphic lens: wide composition, horizontal lens flares, shallow depth of field, teal and amber colour grade, atmospheric haze, dramatic motivated lighting. {sujeto} in {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Fotograma de cine: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="foto" data-id="IM-34" data-nombre="Retrato editorial">
+  <div class="media"><img loading="lazy" src="muestras/IM-34.jpg" alt="Ejemplo del estilo Retrato editorial"></div>
+  <div class="cuerpo">
+    <span class="num">IM-34</span>
+    <h2>Retrato editorial</h2>
+    <p class="produce">Retrato de estudio de revista: fondo liso de color, luz suave y pose segura.</p>
+    <p class="ideal">Sirve para: Perfiles, equipos, prensa y marca personal.</p>
+    <details><summary>Prompt base</summary><pre>Editorial studio portrait for a magazine: seamless coloured paper backdrop in muted terracotta, large softbox key light, subtle rim light, sharp eyes, natural skin texture, confident pose, 85mm lens. {sujeto}; wardrobe and props hint at {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Editorial studio portrait for a magazine: seamless coloured paper backdrop in muted terracotta, large softbox key light, subtle rim light, sharp eyes, natural skin texture, confident pose, 85mm lens. {sujeto}; wardrobe and props hint at {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Retrato editorial: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="foto" data-id="IM-35" data-nombre="Producto comercial">
+  <div class="media"><img loading="lazy" src="muestras/IM-35.jpg" alt="Ejemplo del estilo Producto comercial"></div>
+  <div class="cuerpo">
+    <span class="num">IM-35</span>
+    <h2>Producto comercial</h2>
+    <p class="produce">Foto publicitaria de producto con luz de estudio, reflejos limpios y fondo de color.</p>
+    <p class="ideal">Sirve para: Tiendas, anuncios, catálogos.</p>
+    <details><summary>Prompt base</summary><pre>High-end commercial product photograph: {sujeto} as the hero product centered on a pedestal, controlled studio lighting with soft reflections, colour-matched background, small props that evoke {escenario}, crisp focus, 100mm macro lens. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="High-end commercial product photograph: {sujeto} as the hero product centered on a pedestal, controlled studio lighting with soft reflections, colour-matched background, small props that evoke {escenario}, crisp focus, 100mm macro lens. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Producto comercial: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="foto" data-id="IM-36" data-nombre="Reportaje en blanco y negro">
+  <div class="media"><img loading="lazy" src="muestras/IM-36.jpg" alt="Ejemplo del estilo Reportaje en blanco y negro"></div>
+  <div class="cuerpo">
+    <span class="num">IM-36</span>
+    <h2>Reportaje en blanco y negro</h2>
+    <p class="produce">Foto documental en blanco y negro con grano fuerte, contraste y momento espontáneo.</p>
+    <p class="ideal">Sirve para: Historias reales, documentales, causas sociales.</p>
+    <details><summary>Prompt base</summary><pre>Black and white documentary photograph: high-contrast silver gelatin look, heavy grain, candid decisive moment, natural light, 35mm lens, honest and unposed. {sujeto} in {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Black and white documentary photograph: high-contrast silver gelatin look, heavy grain, candid decisive moment, natural light, 35mm lens, honest and unposed. {sujeto} in {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Reportaje en blanco y negro: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="foto" data-id="IM-37" data-nombre="Flash directo">
+  <div class="media"><img loading="lazy" src="muestras/IM-37.jpg" alt="Ejemplo del estilo Flash directo"></div>
+  <div class="cuerpo">
+    <span class="num">IM-37</span>
+    <h2>Flash directo</h2>
+    <p class="produce">Foto con flash de cámara compacta: sombra dura detrás, colores intensos y aire de los 2000.</p>
+    <p class="ideal">Sirve para: Moda, fiestas, contenido juvenil.</p>
+    <details><summary>Prompt base</summary><pre>Direct on-camera flash photograph, early 2000s point-and-shoot look: harsh flash, hard shadow behind the subject, saturated colours, slightly overexposed skin, date stamp in the corner. {sujeto} in {escenario} at night. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Direct on-camera flash photograph, early 2000s point-and-shoot look: harsh flash, hard shadow behind the subject, saturated colours, slightly overexposed skin, date stamp in the corner. {sujeto} in {escenario} at night. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Flash directo: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="foto" data-id="IM-38" data-nombre="Doble exposición">
+  <div class="media"><img loading="lazy" src="muestras/IM-38.jpg" alt="Ejemplo del estilo Doble exposición"></div>
+  <div class="cuerpo">
+    <span class="num">IM-38</span>
+    <h2>Doble exposición</h2>
+    <p class="produce">Silueta de una persona llena con un paisaje, fundidos sobre fondo claro.</p>
+    <p class="ideal">Sirve para: Portadas, carteles de cine, ideas de identidad.</p>
+    <details><summary>Prompt base</summary><pre>Double exposure photograph: the silhouette of {sujeto} filled with {escenario}, seamless blend, light clean background, soft monochrome with one warm accent colour. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Double exposure photograph: the silhouette of {sujeto} filled with {escenario}, seamless blend, light clean background, soft monochrome with one warm accent colour. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Doble exposición: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="foto" data-id="IM-39" data-nombre="Neón nocturno">
+  <div class="media"><img loading="lazy" src="muestras/IM-39.jpg" alt="Ejemplo del estilo Neón nocturno"></div>
+  <div class="cuerpo">
+    <span class="num">IM-39</span>
+    <h2>Neón nocturno</h2>
+    <p class="produce">Calle de noche con lluvia, letreros de neón y reflejos magenta y cian.</p>
+    <p class="ideal">Sirve para: Música urbana, tecnología, campañas nocturnas.</p>
+    <details><summary>Prompt base</summary><pre>Neon-lit night photograph in the rain: glowing magenta and cyan signs, wet reflective pavement, light mist, shallow depth of field, cinematic contrast. {sujeto} in {escenario} at night. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Neon-lit night photograph in the rain: glowing magenta and cyan signs, wet reflective pavement, light mist, shallow depth of field, cinematic contrast. {sujeto} in {escenario} at night. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Neón nocturno: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="tecnico"><h3>Técnico y explicativo</h3><p class="nota">Para mostrar cómo está hecho algo o contar una idea con piezas.</p><div class="rejilla">
+<article data-familia="tecnico" data-id="IM-40" data-nombre="Plano técnico">
+  <div class="media"><img loading="lazy" src="muestras/IM-40.jpg" alt="Ejemplo del estilo Plano técnico"></div>
+  <div class="cuerpo">
+    <span class="num">IM-40</span>
+    <h2>Plano técnico</h2>
+    <p class="produce">Plano azul de ingeniería con líneas blancas, cotas y notas a mano.</p>
+    <p class="ideal">Sirve para: Explicar cómo está hecho algo, producto, ingeniería.</p>
+    <details><summary>Prompt base</summary><pre>Technical blueprint drawing: white precise line work on deep Prussian blue paper, orthographic front and side views, dimension lines, small handwritten annotations, grid and title block. Subject: {sujeto}. Setting hint: {escenario}. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Technical blueprint drawing: white precise line work on deep Prussian blue paper, orthographic front and side views, dimension lines, small handwritten annotations, grid and title block. Subject: {sujeto}. Setting hint: {escenario}. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Plano técnico: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tecnico" data-id="IM-41" data-nombre="Corte isométrico">
+  <div class="media"><img loading="lazy" src="muestras/IM-41.jpg" alt="Ejemplo del estilo Corte isométrico"></div>
+  <div class="cuerpo">
+    <span class="num">IM-41</span>
+    <h2>Corte isométrico</h2>
+    <p class="produce">Vista en corte de un objeto o edificio que muestra sus capas por dentro, con etiquetas.</p>
+    <p class="ideal">Sirve para: Infografías, procesos, anatomía de producto.</p>
+    <details><summary>Prompt base</summary><pre>Isometric cutaway illustration: {sujeto} sliced open to reveal its inner layers and parts, clean vector rendering with soft shading, thin leader lines with short labels, white background, {escenario} as a small context element. {formato}.</pre>
+      <button type="button" class="copiar" data-texto="Isometric cutaway illustration: {sujeto} sliced open to reveal its inner layers and parts, clean vector rendering with soft shading, thin leader lines with short labels, white background, {escenario} as a small context element. {formato}.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Corte isométrico: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tecnico" data-id="IM-42" data-nombre="Collage mixto">
+  <div class="media"><img loading="lazy" src="muestras/IM-42.jpg" alt="Ejemplo del estilo Collage mixto"></div>
+  <div class="cuerpo">
+    <span class="num">IM-42</span>
+    <h2>Collage mixto</h2>
+    <p class="produce">Fotos recortadas, papel rasgado, cinta, garabatos y bloques de color.</p>
+    <p class="ideal">Sirve para: Carruseles, portadas editoriales, moodboards.</p>
+    <details><summary>Prompt base</summary><pre>Mixed media collage: cut-out photographs, torn paper edges, masking tape, hand-drawn marker scribbles, halftone textures and bold colour blocks, layered editorial composition. {sujeto} in {escenario}. {formato}. Physical paper collage look throughout.</pre>
+      <button type="button" class="copiar" data-texto="Mixed media collage: cut-out photographs, torn paper edges, masking tape, hand-drawn marker scribbles, halftone textures and bold colour blocks, layered editorial composition. {sujeto} in {escenario}. {formato}. Physical paper collage look throughout.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Imagen en estilo Collage mixto: &lt;tu escena&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section>
+<footer>
+  <p>Variables del prompt base: <code>{sujeto}</code> qué aparece, <code>{escenario}</code> dónde ocurre, <code>{formato}</code> relación de aspecto (por ejemplo 9:16 vertical) y <code>{texto}</code> el titular, cuando el estilo lo lleva. La ficha completa está en <code>prompts/biblioteca/imagen-estilos-google-flow.md</code>.</p>
+  <p>IM-01 a IM-08 vienen de la galería de video (estilos IA-01 a IA-08, carrusel de @ai.withphil). Los demás estilos los investigó y redactó Claude el 2026-11-28.</p>
+</footer></div>
+<div class="panel oculto" id="flyer" role="tabpanel"><div class="barra"><button type="button" class="filtro activo" data-f="todas">Todas</button><button type="button" class="filtro" data-f="tendencia">Tendencias 2026</button><button type="button" class="filtro" data-f="clasico">Clásicos del diseño gráfico</button><button type="button" class="filtro" data-f="proposito">Por tipo de flyer</button><button type="button" class="filtro" data-f="local">Gráfica popular y de nicho</button><input id="buscar" type="search" placeholder="Buscar estilo" aria-label="Buscar estilo"></div>
+<section data-familia="tendencia"><h3>Tendencias 2026</h3><p class="nota">Lo que más se ve este año: textura hecha a mano, collage, tipografía con actitud y color eléctrico.</p><div class="rejilla">
+<article data-familia="tendencia" data-id="FL-01" data-nombre="Collage cortado">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-01.jpg" alt="Ejemplo del flyer Collage cortado"></div>
+  <div class="cuerpo">
+    <span class="num">FL-01</span>
+    <h2>Collage cortado</h2>
+    <p class="produce">Fotos recortadas y desplazadas en franjas, papel rasgado, cinta y letras de recorte.</p>
+    <p class="ideal">Sirve para: Festivales, lanzamientos, marcas jóvenes.</p>
+    <details><summary>Prompt base</summary><pre>Event flyer in a distorted cut-up collage style: photographs of {tema} sliced into offset strips, torn paper edges, masking tape, ransom-note cut-out letters mixed with a bold grotesque headline &quot;{titulo}&quot;, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. High energy, layered, off-white paper background with one bright accent colour. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Event flyer in a distorted cut-up collage style: photographs of {tema} sliced into offset strips, torn paper edges, masking tape, ransom-note cut-out letters mixed with a bold grotesque headline &quot;{titulo}&quot;, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. High energy, layered, off-white paper background with one bright accent colour. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Collage cortado: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-02" data-nombre="Zine fotocopiado">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-02.jpg" alt="Ejemplo del flyer Zine fotocopiado"></div>
+  <div class="cuerpo">
+    <span class="num">FL-02</span>
+    <h2>Zine fotocopiado</h2>
+    <p class="produce">Blanco y negro de fotocopiadora, grano, garabatos y titulares escritos a máquina.</p>
+    <p class="ideal">Sirve para: Eventos culturales, música independiente, talleres.</p>
+    <details><summary>Prompt base</summary><pre>DIY photocopied zine flyer: high-contrast black and white xerox texture, toner noise, a grainy photo of {tema}, handwritten marker notes and arrows, typewriter text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, big hand-cut headline &quot;{titulo}&quot;, one fluorescent pink highlight. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="DIY photocopied zine flyer: high-contrast black and white xerox texture, toner noise, a grainy photo of {tema}, handwritten marker notes and arrows, typewriter text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, big hand-cut headline &quot;{titulo}&quot;, one fluorescent pink highlight. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Zine fotocopiado: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-03" data-nombre="Tipografía líquida">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-03.jpg" alt="Ejemplo del flyer Tipografía líquida"></div>
+  <div class="cuerpo">
+    <span class="num">FL-03</span>
+    <h2>Tipografía líquida</h2>
+    <p class="produce">El titular se estira, ondula y se deforma como si fuera líquido; la tipografía es la imagen.</p>
+    <p class="ideal">Sirve para: Fiestas, música electrónica, marcas atrevidas.</p>
+    <details><summary>Prompt base</summary><pre>Typography-led flyer where the headline &quot;{titulo}&quot; is warped, stretched and melting like liquid across the whole page, chunky display font, vibrant two-colour palette, small clean text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a neat sans-serif at the bottom, subtle {tema} motif. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Typography-led flyer where the headline &quot;{titulo}&quot; is warped, stretched and melting like liquid across the whole page, chunky display font, vibrant two-colour palette, small clean text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a neat sans-serif at the bottom, subtle {tema} motif. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Tipografía líquida: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-04" data-nombre="Hecho a mano">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-04.jpg" alt="Ejemplo del flyer Hecho a mano"></div>
+  <div class="cuerpo">
+    <span class="num">FL-04</span>
+    <h2>Hecho a mano</h2>
+    <p class="produce">Letras a pincel o marcador, dibujos sueltos y papel con textura; se nota la mano humana.</p>
+    <p class="ideal">Sirve para: Cafés, mercados, emprendimientos artesanales.</p>
+    <details><summary>Prompt base</summary><pre>Hand-made flyer: brush-lettered headline &quot;{titulo}&quot;, loose ink and marker doodles of {tema}, visible paper texture, imperfect lines, warm earthy palette, handwritten &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Friendly and human, clearly drawn by hand. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Hand-made flyer: brush-lettered headline &quot;{titulo}&quot;, loose ink and marker doodles of {tema}, visible paper texture, imperfect lines, warm earthy palette, handwritten &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Friendly and human, clearly drawn by hand. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Hecho a mano: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-05" data-nombre="Degradado eléctrico">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-05.jpg" alt="Ejemplo del flyer Degradado eléctrico"></div>
+  <div class="cuerpo">
+    <span class="num">FL-05</span>
+    <h2>Degradado eléctrico</h2>
+    <p class="produce">Fondo de aura con degradados intensos y difusos, tipografía limpia y grande encima.</p>
+    <p class="ideal">Sirve para: Tecnología, bienestar, eventos nocturnos elegantes.</p>
+    <details><summary>Prompt base</summary><pre>Modern flyer with an electric gradient aura background: blurred glowing orbs of violet, orange and electric blue, fine grain, large clean sans-serif headline &quot;{titulo}&quot;, light text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a minimal glass-like {tema} icon. Lots of breathing room. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Modern flyer with an electric gradient aura background: blurred glowing orbs of violet, orange and electric blue, fine grain, large clean sans-serif headline &quot;{titulo}&quot;, light text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a minimal glass-like {tema} icon. Lots of breathing room. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Degradado eléctrico: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-06" data-nombre="Neobrutalismo">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-06.jpg" alt="Ejemplo del flyer Neobrutalismo"></div>
+  <div class="cuerpo">
+    <span class="num">FL-06</span>
+    <h2>Neobrutalismo</h2>
+    <p class="produce">Bloques de color plano, bordes negros gruesos, sombras duras y tipografía pesada.</p>
+    <p class="ideal">Sirve para: Startups, cursos, promociones directas.</p>
+    <details><summary>Prompt base</summary><pre>Neo-brutalist flyer: flat saturated colour blocks in yellow, pink and lime, thick black outlines, hard offset drop shadows, heavy bold sans-serif headline &quot;{titulo}&quot;, boxed labels &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a button-like sticker &quot;{cta}&quot;, simple flat {tema} illustration. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Neo-brutalist flyer: flat saturated colour blocks in yellow, pink and lime, thick black outlines, hard offset drop shadows, heavy bold sans-serif headline &quot;{titulo}&quot;, boxed labels &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a button-like sticker &quot;{cta}&quot;, simple flat {tema} illustration. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Neobrutalismo: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-07" data-nombre="Cromo Y2K">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-07.jpg" alt="Ejemplo del flyer Cromo Y2K"></div>
+  <div class="cuerpo">
+    <span class="num">FL-07</span>
+    <h2>Cromo Y2K</h2>
+    <p class="produce">Letras de cromo líquido en 3D, brillos, estrellas y fondo plateado o negro.</p>
+    <p class="ideal">Sirve para: Moda, fiestas, música urbana.</p>
+    <details><summary>Prompt base</summary><pre>Y2K chrome flyer: liquid metallic 3D chrome headline &quot;{titulo}&quot; with reflections, sparkles and star flares, iridescent accents, holographic background, small futuristic text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, chrome {tema} object. Early-2000s energy. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Y2K chrome flyer: liquid metallic 3D chrome headline &quot;{titulo}&quot; with reflections, sparkles and star flares, iridescent accents, holographic background, small futuristic text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, chrome {tema} object. Early-2000s energy. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Cromo Y2K: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-08" data-nombre="Risografía">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-08.jpg" alt="Ejemplo del flyer Risografía"></div>
+  <div class="cuerpo">
+    <span class="num">FL-08</span>
+    <h2>Risografía</h2>
+    <p class="produce">Dos o tres tintas fluorescentes superpuestas, grano y registro corrido.</p>
+    <p class="ideal">Sirve para: Ferias de arte, librerías, eventos comunitarios.</p>
+    <details><summary>Prompt base</summary><pre>Risograph printed flyer in fluorescent pink and teal: overlapping translucent ink layers, grain, slight misregistration, flat illustration of {tema}, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Printed on uncoated paper. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Risograph printed flyer in fluorescent pink and teal: overlapping translucent ink layers, grain, slight misregistration, flat illustration of {tema}, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Printed on uncoated paper. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Risografía: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-09" data-nombre="Anti-diseño">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-09.jpg" alt="Ejemplo del flyer Anti-diseño"></div>
+  <div class="cuerpo">
+    <span class="num">FL-09</span>
+    <h2>Anti-diseño</h2>
+    <p class="produce">Caos controlado: textos encimados, tamaños extremos, rotaciones y colores que chocan a propósito.</p>
+    <p class="ideal">Sirve para: Moda, arte contemporáneo, público joven.</p>
+    <details><summary>Prompt base</summary><pre>Anti-design flyer with controlled chaos: overlapping text layers, extreme size contrast, rotated words, clashing acid green and red, raw default-looking fonts, headline &quot;{titulo}&quot; huge and cropped by the edge, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; still readable, distorted photo of {tema}. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Anti-design flyer with controlled chaos: overlapping text layers, extreme size contrast, rotated words, clashing acid green and red, raw default-looking fonts, headline &quot;{titulo}&quot; huge and cropped by the edge, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; still readable, distorted photo of {tema}. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Anti-diseño: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="tendencia" data-id="FL-10" data-nombre="Groovy setentero">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-10.jpg" alt="Ejemplo del flyer Groovy setentero"></div>
+  <div class="cuerpo">
+    <span class="num">FL-10</span>
+    <h2>Groovy setentero</h2>
+    <p class="produce">Letras redondas y onduladas, rayos de sol y tonos naranja, mostaza y café.</p>
+    <p class="ideal">Sirve para: Fiestas temáticas, comida, nostalgia.</p>
+    <details><summary>Prompt base</summary><pre>1970s groovy flyer: bubbly wavy retro headline &quot;{titulo}&quot;, concentric rainbow stripes and sunburst, orange, mustard, brown and cream palette, {tema} drawn in a retro cartoon style, rounded text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Light paper grain. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="1970s groovy flyer: bubbly wavy retro headline &quot;{titulo}&quot;, concentric rainbow stripes and sunburst, orange, mustard, brown and cream palette, {tema} drawn in a retro cartoon style, rounded text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Light paper grain. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Groovy setentero: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="clasico"><h3>Clásicos del diseño gráfico</h3><p class="nota">Movimientos que siguen funcionando porque ordenan la información con fuerza.</p><div class="rejilla">
+<article data-familia="clasico" data-id="FL-11" data-nombre="Suizo">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-11.jpg" alt="Ejemplo del flyer Suizo"></div>
+  <div class="cuerpo">
+    <span class="num">FL-11</span>
+    <h2>Suizo</h2>
+    <p class="produce">Retícula estricta, tipografía grotesca alineada a la izquierda y una foto o forma fuerte.</p>
+    <p class="ideal">Sirve para: Conferencias, arquitectura, marcas serias.</p>
+    <details><summary>Prompt base</summary><pre>Swiss International Style flyer: strict modular grid, flush-left grotesque typography, headline &quot;{titulo}&quot; very large, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; aligned to the grid, one cut-out photo of {tema}, red, black and off-white, generous white space. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Swiss International Style flyer: strict modular grid, flush-left grotesque typography, headline &quot;{titulo}&quot; very large, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; aligned to the grid, one cut-out photo of {tema}, red, black and off-white, generous white space. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Suizo: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-12" data-nombre="Bauhaus">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-12.jpg" alt="Ejemplo del flyer Bauhaus"></div>
+  <div class="cuerpo">
+    <span class="num">FL-12</span>
+    <h2>Bauhaus</h2>
+    <p class="produce">Círculos, triángulos y barras en rojo, amarillo y azul con tipografía geométrica.</p>
+    <p class="ideal">Sirve para: Diseño, educación, eventos de arte.</p>
+    <details><summary>Prompt base</summary><pre>Bauhaus poster flyer: bold geometric shapes (circles, triangles, bars) in red, yellow, blue and black on cream, geometric sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} abstracted into simple geometry. Balanced asymmetric composition. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Bauhaus poster flyer: bold geometric shapes (circles, triangles, bars) in red, yellow, blue and black on cream, geometric sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} abstracted into simple geometry. Balanced asymmetric composition. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Bauhaus: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-13" data-nombre="Constructivista">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-13.jpg" alt="Ejemplo del flyer Constructivista"></div>
+  <div class="cuerpo">
+    <span class="num">FL-13</span>
+    <h2>Constructivista</h2>
+    <p class="produce">Diagonales fuertes, rojo y negro, fotomontaje y tipografía en bloque.</p>
+    <p class="ideal">Sirve para: Causas, convocatorias, mensajes urgentes.</p>
+    <details><summary>Prompt base</summary><pre>Russian constructivist flyer: dynamic diagonal composition, red and black on aged paper, photomontage of {tema}, heavy condensed block letters &quot;{titulo}&quot; on a slanted band, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, strong arrows and circles. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Russian constructivist flyer: dynamic diagonal composition, red and black on aged paper, photomontage of {tema}, heavy condensed block letters &quot;{titulo}&quot; on a slanted band, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, strong arrows and circles. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Constructivista: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-14" data-nombre="Art déco">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-14.jpg" alt="Ejemplo del flyer Art déco"></div>
+  <div class="cuerpo">
+    <span class="num">FL-14</span>
+    <h2>Art déco</h2>
+    <p class="produce">Simetría, rayos de sol, líneas finas doradas y tipografía alta y elegante.</p>
+    <p class="ideal">Sirve para: Galas, bodas, hoteles, bares de cócteles.</p>
+    <details><summary>Prompt base</summary><pre>Art Deco flyer: symmetrical layout, sunburst rays, fine gold line ornaments, deep emerald and black with gold, tall elegant Art Deco headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, stylized {tema} in the centre. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Art Deco flyer: symmetrical layout, sunburst rays, fine gold line ornaments, deep emerald and black with gold, tall elegant Art Deco headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, stylized {tema} in the centre. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Art déco: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-15" data-nombre="Art nouveau">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-15.jpg" alt="Ejemplo del flyer Art nouveau"></div>
+  <div class="cuerpo">
+    <span class="num">FL-15</span>
+    <h2>Art nouveau</h2>
+    <p class="produce">Marcos orgánicos con flores y curvas, colores suaves y letras ornamentales.</p>
+    <p class="ideal">Sirve para: Bienestar, floristerías, eventos románticos.</p>
+    <details><summary>Prompt base</summary><pre>Art Nouveau poster flyer: ornate organic frame of flowing vines and flowers, muted sage, terracotta and gold, decorative hand-lettered headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} in a graceful illustrated centre panel. Lithograph texture. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Art Nouveau poster flyer: ornate organic frame of flowing vines and flowers, muted sage, terracotta and gold, decorative hand-lettered headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, {tema} in a graceful illustrated centre panel. Lithograph texture. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Art nouveau: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-16" data-nombre="Psicodélico de los 60">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-16.jpg" alt="Ejemplo del flyer Psicodélico de los 60"></div>
+  <div class="cuerpo">
+    <span class="num">FL-16</span>
+    <h2>Psicodélico de los 60</h2>
+    <p class="produce">Letras que se derriten y llenan todo el espacio, colores complementarios que vibran.</p>
+    <p class="ideal">Sirve para: Conciertos, festivales de música.</p>
+    <details><summary>Prompt base</summary><pre>1960s psychedelic concert poster flyer: swirling melting lettering &quot;{titulo}&quot; that fills the page, vibrating complementary colours (magenta, orange, lime), organic patterns, {tema} woven into the swirls, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a small readable band. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="1960s psychedelic concert poster flyer: swirling melting lettering &quot;{titulo}&quot; that fills the page, vibrating complementary colours (magenta, orange, lime), organic patterns, {tema} woven into the swirls, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in a small readable band. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Psicodélico de los 60: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-17" data-nombre="Pop art">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-17.jpg" alt="Ejemplo del flyer Pop art"></div>
+  <div class="cuerpo">
+    <span class="num">FL-17</span>
+    <h2>Pop art</h2>
+    <p class="produce">Puntos de cómic, colores primarios, contornos negros y globos de texto.</p>
+    <p class="ideal">Sirve para: Promociones, comida rápida, eventos divertidos.</p>
+    <details><summary>Prompt base</summary><pre>Pop art flyer: comic Ben-Day dots, primary colours, thick black outlines, a speech bubble with &quot;{titulo}&quot;, explosive starburst with &quot;{cta}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, {tema} drawn in comic style. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Pop art flyer: comic Ben-Day dots, primary colours, thick black outlines, a speech bubble with &quot;{titulo}&quot;, explosive starburst with &quot;{cta}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, {tema} drawn in comic style. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Pop art: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-18" data-nombre="Memphis">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-18.jpg" alt="Ejemplo del flyer Memphis"></div>
+  <div class="cuerpo">
+    <span class="num">FL-18</span>
+    <h2>Memphis</h2>
+    <p class="produce">Formas sueltas, zigzags, confeti y colores pastel con negro de los 80.</p>
+    <p class="ideal">Sirve para: Cumpleaños, tiendas, contenidos juveniles.</p>
+    <details><summary>Prompt base</summary><pre>Memphis design flyer from the 1980s: scattered squiggles, zigzags, confetti, dots and geometric shapes, pastel pink, mint, yellow with black accents, playful bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, flat {tema} illustration. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Memphis design flyer from the 1980s: scattered squiggles, zigzags, confetti, dots and geometric shapes, pastel pink, mint, yellow with black accents, playful bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, flat {tema} illustration. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Memphis: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-19" data-nombre="Minimalista">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-19.jpg" alt="Ejemplo del flyer Minimalista"></div>
+  <div class="cuerpo">
+    <span class="num">FL-19</span>
+    <h2>Minimalista</h2>
+    <p class="produce">Mucho espacio en blanco, un solo objeto y tipografía pequeña muy cuidada.</p>
+    <p class="ideal">Sirve para: Marcas premium, galerías, lanzamientos sobrios.</p>
+    <details><summary>Prompt base</summary><pre>Minimalist flyer: vast white space, a single small photo of {tema} placed off-centre, refined thin sans-serif headline &quot;{titulo}&quot;, tiny text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, one subtle accent colour, perfect alignment. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Minimalist flyer: vast white space, a single small photo of {tema} placed off-centre, refined thin sans-serif headline &quot;{titulo}&quot;, tiny text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, one subtle accent colour, perfect alignment. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Minimalista: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="clasico" data-id="FL-20" data-nombre="Portada de revista">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-20.jpg" alt="Ejemplo del flyer Portada de revista"></div>
+  <div class="cuerpo">
+    <span class="num">FL-20</span>
+    <h2>Portada de revista</h2>
+    <p class="produce">Foto a sangre, cabecera grande en serif y titulares de portada alrededor.</p>
+    <p class="ideal">Sirve para: Marca personal, entrevistas, lanzamientos de temporada.</p>
+    <details><summary>Prompt base</summary><pre>Editorial magazine cover flyer: full-bleed photo of {tema}, large elegant serif masthead &quot;{titulo}&quot;, cover lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a small corner badge &quot;{cta}&quot;, fashion magazine layout, rich colour grade. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Editorial magazine cover flyer: full-bleed photo of {tema}, large elegant serif masthead &quot;{titulo}&quot;, cover lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a small corner badge &quot;{cta}&quot;, fashion magazine layout, rich colour grade. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Portada de revista: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="proposito"><h3>Por tipo de flyer</h3><p class="nota">Fórmulas probadas para un propósito concreto: concierto, comida, oferta, conferencia.</p><div class="rejilla">
+<article data-familia="proposito" data-id="FL-21" data-nombre="Concierto duotono">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-21.jpg" alt="Ejemplo del flyer Concierto duotono"></div>
+  <div class="cuerpo">
+    <span class="num">FL-21</span>
+    <h2>Concierto duotono</h2>
+    <p class="produce">Foto en duotono de dos colores intensos y tipografía condensada enorme.</p>
+    <p class="ideal">Sirve para: Conciertos, DJ sets, lanzamientos de música.</p>
+    <details><summary>Prompt base</summary><pre>Concert flyer: dramatic duotone photo of {tema} in hot pink and deep blue, huge condensed uppercase headline &quot;{titulo}&quot;, line-up style text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, gritty texture. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Concert flyer: dramatic duotone photo of {tema} in hot pink and deep blue, huge condensed uppercase headline &quot;{titulo}&quot;, line-up style text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, gritty texture. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Concierto duotono: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-22" data-nombre="Fiesta de neón">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-22.jpg" alt="Ejemplo del flyer Fiesta de neón"></div>
+  <div class="cuerpo">
+    <span class="num">FL-22</span>
+    <h2>Fiesta de neón</h2>
+    <p class="produce">Letreros de neón que brillan sobre un fondo oscuro, humo y reflejos.</p>
+    <p class="ideal">Sirve para: Discotecas, fiestas nocturnas, bares.</p>
+    <details><summary>Prompt base</summary><pre>Nightclub party flyer: glowing neon tube lettering &quot;{titulo}&quot; on a dark brick wall, magenta and cyan glow, haze and reflections, neon outline of {tema}, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in bright sans-serif. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Nightclub party flyer: glowing neon tube lettering &quot;{titulo}&quot; on a dark brick wall, magenta and cyan glow, haze and reflections, neon outline of {tema}, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot; in bright sans-serif. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Fiesta de neón: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-23" data-nombre="Gastronómico">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-23.jpg" alt="Ejemplo del flyer Gastronómico"></div>
+  <div class="cuerpo">
+    <span class="num">FL-23</span>
+    <h2>Gastronómico</h2>
+    <p class="produce">Foto apetitosa del plato como protagonista, ingredientes que vuelan y precio destacado.</p>
+    <p class="ideal">Sirve para: Restaurantes, cafés, menús del día.</p>
+    <details><summary>Prompt base</summary><pre>Food flyer: mouth-watering close-up of {tema} as the hero, ingredients floating around, warm appetising lighting, rich dark background, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a round price-tag style badge &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Food flyer: mouth-watering close-up of {tema} as the hero, ingredients floating around, warm appetising lighting, rich dark background, bold headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a round price-tag style badge &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Gastronómico: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-24" data-nombre="Oferta comercial">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-24.jpg" alt="Ejemplo del flyer Oferta comercial"></div>
+  <div class="cuerpo">
+    <span class="num">FL-24</span>
+    <h2>Oferta comercial</h2>
+    <p class="produce">Producto recortado, gran cifra de descuento, sellos y colores de alto contraste.</p>
+    <p class="ideal">Sirve para: Tiendas, descuentos, temporadas de venta.</p>
+    <details><summary>Prompt base</summary><pre>Retail sale flyer: cut-out product shot of {tema}, huge discount-style headline &quot;{titulo}&quot;, bright red and yellow high-contrast palette, starburst stickers, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a strong call-to-action button &quot;{cta}&quot;. Clean and punchy. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Retail sale flyer: cut-out product shot of {tema}, huge discount-style headline &quot;{titulo}&quot;, bright red and yellow high-contrast palette, starburst stickers, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a strong call-to-action button &quot;{cta}&quot;. Clean and punchy. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Oferta comercial: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-25" data-nombre="Conferencia tech">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-25.jpg" alt="Ejemplo del flyer Conferencia tech"></div>
+  <div class="cuerpo">
+    <span class="num">FL-25</span>
+    <h2>Conferencia tech</h2>
+    <p class="produce">Fondo oscuro, líneas y nodos, degradado de acento y jerarquía clara de datos.</p>
+    <p class="ideal">Sirve para: Charlas, webinars, eventos de tecnología.</p>
+    <details><summary>Prompt base</summary><pre>Tech conference flyer: dark navy background, subtle grid and network lines, glowing accent gradient, abstract 3D {tema} shape, clean modern sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a pill button &quot;{cta}&quot;, clear information hierarchy. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Tech conference flyer: dark navy background, subtle grid and network lines, glowing accent gradient, abstract 3D {tema} shape, clean modern sans-serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, a pill button &quot;{cta}&quot;, clear information hierarchy. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Conferencia tech: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-26" data-nombre="Infográfico">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-26.jpg" alt="Ejemplo del flyer Infográfico"></div>
+  <div class="cuerpo">
+    <span class="num">FL-26</span>
+    <h2>Infográfico</h2>
+    <p class="produce">Íconos, pasos numerados y bloques de datos ordenados en secciones.</p>
+    <p class="ideal">Sirve para: Talleres, programas, explicar un proceso.</p>
+    <details><summary>Prompt base</summary><pre>Infographic flyer: clear sections with numbered steps and flat icons about {tema}, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, consistent icon style, two-colour palette, clean grid and dividers. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Infographic flyer: clear sections with numbered steps and flat icons about {tema}, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, consistent icon style, two-colour palette, clean grid and dividers. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Infográfico: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-27" data-nombre="Tipográfico puro">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-27.jpg" alt="Ejemplo del flyer Tipográfico puro"></div>
+  <div class="cuerpo">
+    <span class="num">FL-27</span>
+    <h2>Tipográfico puro</h2>
+    <p class="produce">Solo texto: el titular gigante ocupa el flyer y el color hace el resto.</p>
+    <p class="ideal">Sirve para: Anuncios rápidos, frases, convocatorias.</p>
+    <details><summary>Prompt base</summary><pre>Pure typographic flyer, no images: headline &quot;{titulo}&quot; set huge and tightly kerned, filling most of the page, strong contrast of weights, solid bold background colour, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Only a tiny {tema} glyph as accent. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Pure typographic flyer, no images: headline &quot;{titulo}&quot; set huge and tightly kerned, filling most of the page, strong contrast of weights, solid bold background colour, small text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. Only a tiny {tema} glyph as accent. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Tipográfico puro: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-28" data-nombre="Ilustración plana">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-28.jpg" alt="Ejemplo del flyer Ilustración plana"></div>
+  <div class="cuerpo">
+    <span class="num">FL-28</span>
+    <h2>Ilustración plana</h2>
+    <p class="produce">Escena ilustrada con personajes y formas simples; el texto se integra a la ilustración.</p>
+    <p class="ideal">Sirve para: Eventos familiares, salud, educación.</p>
+    <details><summary>Prompt base</summary><pre>Flat illustrated flyer: friendly flat vector scene of people enjoying {tema}, simple shapes, soft grain, harmonious five-colour palette, headline &quot;{titulo}&quot; integrated in the scene, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Flat illustrated flyer: friendly flat vector scene of people enjoying {tema}, simple shapes, soft grain, harmonious five-colour palette, headline &quot;{titulo}&quot; integrated in the scene, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Ilustración plana: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-29" data-nombre="Cartel de cine">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-29.jpg" alt="Ejemplo del flyer Cartel de cine"></div>
+  <div class="cuerpo">
+    <span class="num">FL-29</span>
+    <h2>Cartel de cine</h2>
+    <p class="produce">Imagen clave dramática, título con efecto y bloque de créditos abajo.</p>
+    <p class="ideal">Sirve para: Estrenos, lanzamientos, eventos con historia.</p>
+    <details><summary>Prompt base</summary><pre>Movie poster style flyer: dramatic cinematic key art of {tema}, moody lighting and atmosphere, bold title treatment &quot;{titulo}&quot;, tagline &quot;{subtitulo}&quot;, release-style line &quot;{fecha} · {lugar}&quot;, small credit block at the bottom with &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Movie poster style flyer: dramatic cinematic key art of {tema}, moody lighting and atmosphere, bold title treatment &quot;{titulo}&quot;, tagline &quot;{subtitulo}&quot;, release-style line &quot;{fecha} · {lugar}&quot;, small credit block at the bottom with &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Cartel de cine: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="proposito" data-id="FL-30" data-nombre="Lujo">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-30.jpg" alt="Ejemplo del flyer Lujo"></div>
+  <div class="cuerpo">
+    <span class="num">FL-30</span>
+    <h2>Lujo</h2>
+    <p class="produce">Negro profundo, detalles dorados, serif fina y mucho aire.</p>
+    <p class="ideal">Sirve para: Galas, joyería, cenas exclusivas.</p>
+    <details><summary>Prompt base</summary><pre>Luxury flyer: deep black background, thin gold foil lines and monogram frame, elegant high-contrast serif headline &quot;{titulo}&quot;, spaced small caps &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a single refined photo of {tema} with soft spotlight. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Luxury flyer: deep black background, thin gold foil lines and monogram frame, elegant high-contrast serif headline &quot;{titulo}&quot;, spaced small caps &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a single refined photo of {tema} with soft spotlight. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Lujo: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section><section data-familia="local"><h3>Gráfica popular y de nicho</h3><p class="nota">Estéticas con identidad propia, incluida la gráfica popular latinoamericana.</p><div class="rejilla">
+<article data-familia="local" data-id="FL-31" data-nombre="Cartel chicha">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-31.jpg" alt="Ejemplo del flyer Cartel chicha"></div>
+  <div class="cuerpo">
+    <span class="num">FL-31</span>
+    <h2>Cartel chicha</h2>
+    <p class="produce">Letras fluorescentes sobre negro, mayúsculas de pincel y contornos de colores, como los afiches populares de Lima.</p>
+    <p class="ideal">Sirve para: Fiestas populares, conciertos de cumbia, gráfica callejera.</p>
+    <details><summary>Prompt base</summary><pre>Peruvian chicha street poster flyer: fluorescent pink, yellow, green and orange hand-painted block letters on a black background, letters with contrasting colour outlines, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a small {tema} silhouette. Screen-printed look. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Peruvian chicha street poster flyer: fluorescent pink, yellow, green and orange hand-painted block letters on a black background, letters with contrasting colour outlines, headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, a small {tema} silhouette. Screen-printed look. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Cartel chicha: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-32" data-nombre="Picó champetero">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-32.jpg" alt="Ejemplo del flyer Picó champetero"></div>
+  <div class="cuerpo">
+    <span class="num">FL-32</span>
+    <h2>Picó champetero</h2>
+    <p class="produce">Pintura de picó del Caribe colombiano: colores saturados, brillos, letras con sombra y escena tropical.</p>
+    <p class="ideal">Sirve para: Fiestas, champeta, eventos de la costa.</p>
+    <details><summary>Prompt base</summary><pre>Colombian Caribbean picó sound-system painting style flyer: saturated airbrushed colours, tropical sunset scene with {tema}, glossy 3D lettering &quot;{titulo}&quot; with drop shadows and highlights, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, sparkles and speaker motifs. Vibrant popular art. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Colombian Caribbean picó sound-system painting style flyer: saturated airbrushed colours, tropical sunset scene with {tema}, glossy 3D lettering &quot;{titulo}&quot; with drop shadows and highlights, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, sparkles and speaker motifs. Vibrant popular art. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Picó champetero: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-33" data-nombre="Tipos de madera">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-33.jpg" alt="Ejemplo del flyer Tipos de madera"></div>
+  <div class="cuerpo">
+    <span class="num">FL-33</span>
+    <h2>Tipos de madera</h2>
+    <p class="produce">Cartel de feria impreso con tipos de madera: varias fuentes apiladas, papel envejecido y tinta irregular.</p>
+    <p class="ideal">Sirve para: Ferias, mercados campesinos, marcas tradicionales.</p>
+    <details><summary>Prompt base</summary><pre>Vintage letterpress wood-type poster flyer: stacked lines of mixed wood type fonts in different sizes, red and black ink on aged cream paper, uneven ink texture, headline &quot;{titulo}&quot;, lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, small woodcut of {tema}, decorative rules. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Vintage letterpress wood-type poster flyer: stacked lines of mixed wood type fonts in different sizes, red and black ink on aged cream paper, uneven ink texture, headline &quot;{titulo}&quot;, lines &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, small woodcut of {tema}, decorative rules. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Tipos de madera: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-34" data-nombre="Kawaii">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-34.jpg" alt="Ejemplo del flyer Kawaii"></div>
+  <div class="cuerpo">
+    <span class="num">FL-34</span>
+    <h2>Kawaii</h2>
+    <p class="produce">Personajes tiernos con cara, stickers, pastel y tipografía redonda.</p>
+    <p class="ideal">Sirve para: Repostería, niños, tiendas de regalos.</p>
+    <details><summary>Prompt base</summary><pre>Kawaii flyer: cute smiling characters made from {tema}, sticker-style elements with white borders, pastel pink, mint and butter yellow, rounded bubbly headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, little sparkles and hearts. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Kawaii flyer: cute smiling characters made from {tema}, sticker-style elements with white borders, pastel pink, mint and butter yellow, rounded bubbly headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, little sparkles and hearts. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Kawaii: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-35" data-nombre="Orgánico y natural">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-35.jpg" alt="Ejemplo del flyer Orgánico y natural"></div>
+  <div class="cuerpo">
+    <span class="num">FL-35</span>
+    <h2>Orgánico y natural</h2>
+    <p class="produce">Formas suaves, tonos tierra, hojas y fotografía cálida con textura de papel.</p>
+    <p class="ideal">Sirve para: Productos naturales, yoga, ferias ecológicas.</p>
+    <details><summary>Prompt base</summary><pre>Organic eco flyer: soft blob shapes, earthy palette of sage, sand and terracotta, botanical leaves, warm natural photo of {tema}, gentle serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, recycled paper texture. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Organic eco flyer: soft blob shapes, earthy palette of sage, sand and terracotta, botanical leaves, warm natural photo of {tema}, gentle serif headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;, recycled paper texture. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Orgánico y natural: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article>
+<article data-familia="local" data-id="FL-36" data-nombre="Glitch y punk">
+  <div class="media"><img loading="lazy" src="../selector-flyer/muestras/FL-36.jpg" alt="Ejemplo del flyer Glitch y punk"></div>
+  <div class="cuerpo">
+    <span class="num">FL-36</span>
+    <h2>Glitch y punk</h2>
+    <p class="produce">Fotocopia rota, cortes de señal, semitono grueso y titular con cinta adhesiva.</p>
+    <p class="ideal">Sirve para: Rock, skate, eventos alternativos.</p>
+    <details><summary>Prompt base</summary><pre>Punk glitch flyer: distorted digital glitch slices and RGB split over a coarse halftone photo of {tema}, safety pins and duct tape, scratched black and acid yellow palette, ripped headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.</pre>
+      <button type="button" class="copiar" data-texto="Punk glitch flyer: distorted digital glitch slices and RGB split over a coarse halftone photo of {tema}, safety pins and duct tape, scratched black and acid yellow palette, ripped headline &quot;{titulo}&quot;, text &quot;{subtitulo}&quot;, &quot;{fecha}&quot;, &quot;{lugar}&quot;, &quot;{cta}&quot;. {formato}. All text spelled exactly as written.">Copiar prompt</button></details>
+    <p class="pedido">Pídelo así: «Flyer en estilo Glitch y punk: &lt;tu evento o promoción&gt;»</p>
+    <button type="button" class="elegir">Elegir este estilo</button>
+  </div>
+</article></div></section>
+<footer>
+  <p>Variables del prompt base: <code>{titulo}</code>, <code>{subtitulo}</code>, <code>{fecha}</code>, <code>{lugar}</code> y <code>{cta}</code> son los textos del flyer; <code>{tema}</code> es la imagen o el motivo central; <code>{formato}</code> la relación de aspecto. La ficha completa está en <code>prompts/biblioteca/flyer-estilos-google-flow.md</code>.</p>
+  <p>Estilos investigados y redactados por Claude el 2026-11-28 a partir de las tendencias de diseño gráfico de 2026 y de los movimientos clásicos del cartel.</p>
+</footer></div>
+<div class="panel oculto" id="video" role="tabpanel">
+  <section><p class="nota">Estilos de animación con código y de video con IA desde una imagen (galería de <code>selector-animacion</code>). <a href="../selector-animacion/galeria.html" target="_blank">Abrir en otra pestaña</a>.</p>
+  <iframe class="video" src="../selector-animacion/galeria.html" title="Estilos de animación y video" loading="lazy"></iframe></section>
+</div>
+<div id="aviso" role="status"></div>
+<script>
+  const aviso = document.getElementById('aviso');
+  function avisar(t) { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('ver'), 2600); }
+  async function copiar(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', async () => {
+    avisar(await copiar(b.dataset.texto) ? 'Prompt copiado' : 'Selecciona el texto y cópialo a mano');
+  }));
+  document.querySelectorAll('.elegir').forEach(b => b.addEventListener('click', async () => {
+    const a = b.closest('article');
+    document.querySelectorAll('article.elegido').forEach(x => x.classList.remove('elegido'));
+    a.classList.add('elegido');
+    const frase = `Usa el estilo ${a.dataset.id} ${a.dataset.nombre}`;
+    avisar(await copiar(frase) ? `Copiado: «${frase}». Pégalo en el chat con Claude.` : `Dile a Claude: «${frase}»`);
+  }));
+  document.querySelectorAll('.panel').forEach(panel => {
+    const buscar = panel.querySelector('#buscar');
+    if (!buscar) return;
+    buscar.removeAttribute('id');
+    let familia = 'todas';
+    function filtrar() {
+      const q = buscar.value.trim().toLowerCase();
+      panel.querySelectorAll('section[data-familia]').forEach(s => {
+        let visibles = 0;
+        s.querySelectorAll('article').forEach(a => {
+          const ok = (familia === 'todas' || a.dataset.familia === familia) && (!q || a.textContent.toLowerCase().includes(q));
+          a.classList.toggle('oculto', !ok); if (ok) visibles++;
+        });
+        s.classList.toggle('oculto', visibles === 0);
+      });
+    }
+    panel.querySelectorAll('.filtro').forEach(b => b.addEventListener('click', () => {
+      panel.querySelectorAll('.filtro').forEach(x => x.classList.remove('activo'));
+      b.classList.add('activo'); familia = b.dataset.f; filtrar();
+    }));
+    buscar.addEventListener('input', filtrar);
+  });
+  function mostrar(id) {
+    if (!document.getElementById(id)) id = 'imagen';
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('oculto', p.id !== id));
+    document.querySelectorAll('.pestana').forEach(t => t.setAttribute('aria-selected', t.dataset.panel === id));
+  }
+  document.querySelectorAll('.pestana').forEach(t => t.addEventListener('click', () => { mostrar(t.dataset.panel); history.replaceState(null, '', '#' + t.dataset.panel); }));
+  mostrar(location.hash.slice(1));
+  window.addEventListener('hashchange', () => mostrar(location.hash.slice(1)));
+</script>
+</body>
+</html>
