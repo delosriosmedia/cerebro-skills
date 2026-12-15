@@ -5,7 +5,7 @@ description: Úsala cuando Angel pida diseñar un flyer, volante, afiche, póste
 
 # Selector de estilos de flyer
 
-Angel elige el diseño mirando el resultado. Esta skill abre una galería con 36 estilos de flyer. Cada uno trae un ejemplo con el mismo evento, para qué sirve, su prompt base y la frase para pedirlo. Le pregunta cuál quiere y arma el prompt para Google Flow con sus textos.
+Angel elige el diseño mirando el resultado. Esta skill abre una galería con 36 estilos de flyer y aporta el lenguaje visual; la composición y la tipografía las decide la dirección de arte de `composicion-grafica`. Cada uno trae un ejemplo con el mismo evento, para qué sirve, su prompt base y la frase para pedirlo. Le pregunta cuál quiere y arma el prompt para Google Flow con sus textos.
 
 ## Cuándo se activa
 
@@ -15,11 +15,12 @@ Angel elige el diseño mirando el resultado. Esta skill abre una galería con 36
 ## Pasos
 
 1. **Galería.** Abrir `galeria.html` de esta carpeta en el navegador (`open <ruta>/galeria.html` en el Mac). En un hilo en la nube, entregarla como archivo o artifact.
-2. **Textos.** Pedir o deducir los textos del flyer: título, subtítulo, fecha, lugar y llamado a la acción. Cada uno corto.
-3. **Pregunta.** Con AskUserQuestion, preguntar qué estilo usar. Recomendar de uno a tres según el propósito (la columna «Sirve para») y ofrecer «Combinar dos» y «Otro estilo».
-4. **Prompt.** Tomar el prompt base de `prompts/biblioteca/flyer-estilos-google-flow.md` y reemplazar `{titulo}`, `{subtitulo}`, `{fecha}`, `{lugar}`, `{cta}`, `{tema}` y `{formato}`. Los textos van entre comillas, tal como deben salir.
-5. **Generar.** Seguir la skill `google-flow` con su conector, con Nano Banana Pro, porque escribe mejor el texto. Antes de generar, mostrar el modelo, la cantidad y los créditos de Flow, y esperar el sí de Angel si cuesta.
-6. **Revisar.** Leer el texto letra por letra, incluidas las tildes. Pasar la pieza por `composicion-grafica` (jerarquía y ruta del ojo) y por `experto-color` (60-30-10). Para la versión final de impresión, redibujar el texto en un editor, porque la imagen de Flow sirve como maqueta.
+2. **Textos.** Pedir o deducir los textos: título, subtítulo, fecha, lugar y llamado a la acción. Cada uno corto. Si el usuario los escribió largos, proponer la versión corta y conservar los datos tal cual.
+3. **Pregunta.** Con AskUserQuestion, preguntar qué estilo usar. Recomendar de uno a tres según el propósito (la columna «Sirve para») y ofrecer «Combinar dos» y «Otro estilo». El estilo es el lenguaje visual de la pieza: material, acabado, época y paleta.
+4. **Dirección de arte.** Antes de escribir un prompt, cargar `composicion-grafica` y seguir su `references/direccion-de-arte.md`. Por cada camino: una idea propia del encargo, el recurso que integra texto e imagen, el sistema tipográfico con fuentes nombradas, el color por roles y quién pone cada letra (Flow o código). Dos caminos con la misma composición y distinto estilo cuentan como uno.
+5. **Prompt.** El prompt base de `prompts/biblioteca/flyer-estilos-google-flow.md` aporta solo el acabado del estilo. La composición, la posición y el tratamiento de cada texto salen de la dirección de arte del paso 4. Nunca se manda el prompt base relleno con la lista de textos: da siempre la misma pila centrada con letra por defecto.
+6. **Generar.** Seguir la skill `google-flow` con su conector y el modelo que elija Angel. Antes de generar, mostrar el modelo, la cantidad y los créditos de Flow, y esperar el sí de Angel si cuesta.
+7. **Revisar antes de mostrar.** Leer el texto letra por letra, incluidas las tildes. Pasar la pieza por la puerta de `direccion-de-arte.md` (lo que delata IA y la rúbrica) y por `experto-color` (60-30-10). Lo que no pasa se corrige antes de enseñarlo. Para imprimir, el texto final va por código con fuentes reales, porque la imagen de Flow sirve como maqueta.
 
 ## Los estilos
 
