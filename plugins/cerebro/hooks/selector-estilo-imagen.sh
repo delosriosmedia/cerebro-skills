@@ -37,7 +37,7 @@ else
   abierta="La galería ya se abrió antes en esta sesión; ábrela de nuevo si Angel la pide."
 fi
 
-contexto="${motivo} Antes de escribir el prompt de la imagen, sigue la skill selector-estilo-imagen del plugin cerebro: pregunta con AskUserQuestion qué estilo usar (42 estilos, de IM-01 a IM-42), recomienda de uno a tres según la pieza y ofrece Otro estilo; luego completa el prompt base del estilo elegido. Si Angel ya nombró un estilo, úsalo sin preguntar. ${abierta} Ruta de la galería: ${galeria}"
+contexto="${motivo} Antes de escribir el prompt de la imagen, sigue la skill selector-estilo-imagen del plugin cerebro: pregunta con AskUserQuestion qué estilo usar (42 estilos, de IM-01 a IM-42), recomienda de uno a tres según la pieza y ofrece Otro estilo; luego completa el prompt base del estilo elegido. Si Angel ya nombró un estilo, úsalo sin preguntar. Si la imagen lleva texto (invitación, flyer, afiche, portada, tarjeta), mandan selector-flyer y la dirección de arte de composicion-grafica: este estilo solo define el acabado de la ilustración, nunca la composición ni la tipografía. ${abierta} Ruta de la galería: ${galeria}"
 contexto="${contexto//\\/\\\\}"
 contexto="${contexto//\"/\\\"}"
 printf '{"hookSpecificOutput":{"hookEventName":"%s","additionalContext":"%s"}}\n' "$evento" "$contexto"
